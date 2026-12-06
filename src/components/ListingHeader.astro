@@ -19,7 +19,7 @@ const { locale, t } = useTranslations(Astro)
 
 <header class="page-head">
   <div>
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={t("recipe.breadcrumb")}>
       <ol class="flex flex-wrap items-center gap-x-2 text-small">
         <li>
           <a href={localizePath("/", locale)} class="text-link">

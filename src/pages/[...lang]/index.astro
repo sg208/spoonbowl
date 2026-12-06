@@ -18,9 +18,12 @@ const { locale, t } = useTranslations(Astro)
 const { featured, mealTypes, recipes } = await getCatalog(locale)
 const showcaseCuisines = ["Italian", "Japanese", "Mexican", "Thai", "Moroccan"]
 const dishes = showcaseCuisines.flatMap((cuisine) => {
-  const dish = recipes.find((recipe) => recipe.cuisine === cuisine && recipe.id !== featured.id)
+  const dish = recipes.find((recipe) => recipe.cuisineKey === cuisine && recipe.id !== featured.id)
   return dish ? [dish] : []
 })
+if (dishes.length !== showcaseCuisines.length) {
+  throw new Error(`Showcase is missing a dish for one of: ${showcaseCuisines.join(", ")}`)
+}
 const menuGroups = [...mealTypes]
   .sort((left, right) => right.recipes.length - left.recipes.length)
   .slice(0, 4)

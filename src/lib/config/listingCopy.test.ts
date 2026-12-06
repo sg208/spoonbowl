@@ -80,8 +80,12 @@ describe("listing copy voice", () => {
 
 describe("listing copy in other languages", () => {
   it("uses the written Spanish and Dutch copy where it exists", () => {
-    expect(getCuisineDescription("Italian", "es")).toContain("Pasta")
-    expect(getDifficultyDescription("Easy", "nl")).toContain("moeilijk")
+    expect(getCuisineDescription("Italian", "es")).toBe(
+      "Pasta, pizza y las salsas de cocción lenta que las acompañan."
+    )
+    expect(getDifficultyDescription("Easy", "nl")).toBe(
+      "Weinig voorbereiding, weinig technieken en moeilijk om mis te gaan."
+    )
     expect(getMealTypeDescription("Side Dish", "es")).toBe(
       "Guarniciones para acompañar un plato principal."
     )
