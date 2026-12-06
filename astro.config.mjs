@@ -12,8 +12,16 @@ export default defineConfig({
   site: "https://spoonbowl.engg.app",
   output: "static",
   build: { format: "directory" },
+  // English at the root, Spanish and Dutch under /es and /nl (see src/pages/[...lang]).
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es", "nl"],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [
-    sitemap(),
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", es: "es", nl: "nl" } },
+    }),
     AstroPWA({
       registerType: "autoUpdate",
       injectRegister: "script",

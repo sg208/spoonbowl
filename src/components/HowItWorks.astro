@@ -1,12 +1,16 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { tParts } from "@/i18n/ui"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { recipePath } from "@/lib/utils/slug"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
 }
 
 const { recipe } = Astro.props
+const { locale, t } = useTranslations(Astro)
+const [introBefore, introAfter] = tParts(locale, "how.intro", "recipe")
 const gathered = recipe.ingredients.slice(0, 4)
 const stepCount = recipe.instructions.length
 const stepNumber = Math.min(2, Math.max(1, stepCount))
@@ -16,49 +20,49 @@ const step = recipe.instructions[stepNumber - 1] ?? ""
 <section class="how wrap" aria-labelledby="how-heading">
   <div class="how__intro">
     <h2 id="how-heading" class="section-title" data-reveal>
-      How cook mode works
+      {t("how.heading")}
     </h2>
     <p class="text-lead" data-reveal style="--i: 1">
-      Every recipe opens the same way: gather, then cook one step at a time. Here is
+      {introBefore}
       <a class="text-link" href={`${recipePath(recipe)}#cook-heading`}>
         {recipe.name}
       </a>
-      .
+      {introAfter}
     </p>
   </div>
   <ol class="how__stages">
     <li class="how__stage" data-reveal>
-      <h3>Gather</h3>
-      <p class="muted">Tick ingredients off as they land on the counter.</p>
-      <p class="sr-only">Example checklist:</p>
+      <h3>{t("how.gather")}</h3>
+      <p class="muted">{t("how.gatherText")}</p>
+      <p class="sr-only">{t("how.checklist")}</p>
       <ul class="how__check" data-ui>
         {gathered.map((item, index) => (
           <li class={index < 2 ? "is-done" : ""}>
             <span class="how__box" aria-hidden="true"></span>
             {item}
-            {index < 2 && <span class="sr-only">(ticked)</span>}
+            {index < 2 && <span class="sr-only">{t("how.ticked")}</span>}
           </li>
         ))}
       </ul>
     </li>
     <li class="how__stage how__stage--cook" data-reveal style="--i: 1">
-      <h3>Cook</h3>
-      <p class="muted">One step fills the screen, and the screen stays awake.</p>
-      <p class="sr-only">Example step:</p>
+      <h3>{t("how.cook")}</h3>
+      <p class="muted">{t("how.cookText")}</p>
+      <p class="sr-only">{t("how.example")}</p>
       <div class="how__step" data-ui>
         <p class="how__count">
-          Step {stepNumber} of {Math.max(1, stepCount)}
+          {t("cook.counter", { position: stepNumber, total: Math.max(1, stepCount) })}
         </p>
         <p class="how__text">{step}</p>
         <div class="how__keys" aria-hidden="true">
-          <span>Previous</span>
-          <span class="is-primary">Next</span>
+          <span>{t("cook.prev")}</span>
+          <span class="is-primary">{t("cook.next")}</span>
         </div>
       </div>
     </li>
     <li class="how__stage" data-reveal style="--i: 2">
-      <h3>Plate</h3>
-      <p class="muted">Serve it. Your ticks are kept for next time.</p>
+      <h3>{t("how.plate")}</h3>
+      <p class="muted">{t("how.plateText")}</p>
       <div class="how__plate bowl-mask">
         <img
           src={recipe.image}

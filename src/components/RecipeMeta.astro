@@ -1,19 +1,25 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { totalMinutes } from "@/lib/utils/time"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
 }
 
+const { locale, t } = useTranslations(Astro)
 const { recipe } = Astro.props
 const totalTime = totalMinutes(recipe)
 const facts = [
-  { label: "Total time", value: String(totalTime), unit: "min" },
-  { label: "Difficulty", value: recipe.difficulty, unit: "" },
-  { label: "Calories", value: String(recipe.caloriesPerServing), unit: "kcal" },
-  { label: "Servings", value: String(recipe.servings), unit: "" },
+  { label: t("recipe.totalTime"), value: String(totalTime), unit: t("recipe.minutesShort") },
+  { label: t("recipe.difficulty"), value: recipe.difficulty, unit: "" },
+  { label: t("recipe.calories"), value: String(recipe.caloriesPerServing), unit: t("recipe.kcal") },
+  { label: t("recipe.servings"), value: String(recipe.servings), unit: "" },
 ]
+const rating = recipe.rating.toLocaleString(locale, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})
 ---
 
 <dl class="facts">
@@ -28,8 +34,12 @@ const facts = [
   ))}
 </dl>
 <p class="muted mt-6 text-small">
-  Prep {recipe.prepTimeMinutes} min · cook {recipe.cookTimeMinutes} min · rated{" "}
-  {recipe.rating.toFixed(1)} ({recipe.reviewCount} reviews)
+  {t("recipe.meta", {
+    prep: recipe.prepTimeMinutes,
+    cook: recipe.cookTimeMinutes,
+    rating,
+    reviews: recipe.reviewCount,
+  })}
 </p>
 
 <style>

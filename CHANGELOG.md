@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-07
+
+### Added
+
+- **Spanish and Dutch**: the whole site now exists in English, Spanish (`/es/`) and Dutch (`/nl/`), with a language switch, `lang` and `hreflang`, translated interface, listing copy, search and cook mode, and translated recipe names, ingredients and steps. The recipe and interface translations are made with AI and the site says so in the footer and on every translated recipe. This merges reeeecipe's languages into Spoonbowl.
+- **Per-language search**: `/search-index.json`, `/es/search-index.json` and `/nl/search-index.json`, matched without regard to accents.
+- **Translation tests**: every recipe has all three languages (one line per source ingredient and step, same numbers), every interface key exists in all three languages, and `pnpm check:dist` checks `lang`, `hreflang`, the language switch and the AI notes for each language.
+
+### Changed
+
+- **Routes**: pages that exist in three languages moved under `src/pages/[...lang]/`; English URLs are unchanged.
+
 ## [2.2.3] - 2026-11-08
 
 ### Changed

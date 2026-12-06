@@ -1,15 +1,17 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { recipePath } from "@/lib/utils/slug"
 import { totalMinutes } from "@/lib/utils/time"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
   isEager?: boolean
   index?: number
   isLarge?: boolean
 }
 
+const { t } = useTranslations(Astro)
 const { recipe, isEager = false, index = 0, isLarge = false } = Astro.props
 ---
 
@@ -34,7 +36,11 @@ const { recipe, isEager = false, index = 0, isLarge = false } = Astro.props
     <span class="min-w-0">
       <span class="item-name block text-lead font-medium leading-tight">{recipe.name}</span>
       <span class="muted block text-small">
-        {recipe.cuisine} · {totalMinutes(recipe)} min · {recipe.difficulty}
+        {t("recipe.card", {
+          cuisine: recipe.cuisine,
+          minutes: totalMinutes(recipe),
+          difficulty: recipe.difficulty,
+        })}
       </span>
     </span>
   </a>

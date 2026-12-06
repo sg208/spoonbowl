@@ -23,9 +23,8 @@
 ```text
 src/
 ├── pages/                Astro file routes (see the project tree in PROJECT.md)
-│   ├── recipe/[id]/[slug].astro
-│   ├── recipes/          cuisine(s), meal-type(s), tag(s), difficulty/difficulties
-│   └── search-index.json.ts   build-time search index endpoint
+│   └── [...lang]/        home, recipe/[id]/[slug], recipes/…, search-index.json.ts (en + /es + /nl)
+├── i18n/                 locale config, UI strings (en/es/nl), terms, listing copy, recipe translations (JSON)
 ├── layouts/              BaseLayout.astro
 ├── components/           Astro components (cards, listing, cook mode, search, nav)
 ├── scripts/              Vanilla TS client scripts

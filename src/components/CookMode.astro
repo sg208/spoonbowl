@@ -1,14 +1,16 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { hasQuantity } from "@/lib/cook/scale"
 import CookPager from "@/components/CookPager.astro"
 import "@/styles/cook.css"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
 }
 
 const { recipe } = Astro.props
+const { t } = useTranslations(Astro)
 const hasAmounts = recipe.ingredients.some(hasQuantity)
 ---
 
@@ -25,20 +27,20 @@ const hasAmounts = recipe.ingredients.some(hasQuantity)
     <div class="cook__head">
       <div>
         <h2 id="cook-heading" class="section-title">
-          Cook mode
+          {t("cook.heading")}
         </h2>
-        <p class="cook__lede">Gather first, then cook one step at a time.</p>
+        <p class="cook__lede">{t("cook.lede")}</p>
       </div>
       <div class="cook__servings" data-cook-servings hidden>
         <span id="cook-servings-label" class="cook__servings-label">
-          Servings
+          {t("cook.servings")}
         </span>
         <div class="cook__stepper">
           <button
             type="button"
             class="cook__btn cook__btn--small"
             data-servings-minus
-            aria-label="Fewer servings"
+            aria-label={t("cook.fewer")}
             aria-describedby="cook-servings-label"
           >
             −
@@ -50,26 +52,27 @@ const hasAmounts = recipe.ingredients.some(hasQuantity)
             type="button"
             class="cook__btn cook__btn--small"
             data-servings-plus
-            aria-label="More servings"
+            aria-label={t("cook.more")}
             aria-describedby="cook-servings-label"
           >
             +
           </button>
         </div>
         <p class="cook__kcal">
-          <span data-kcal-total>{recipe.caloriesPerServing * recipe.servings}</span> kcal in total
+          <span data-kcal-total>{recipe.caloriesPerServing * recipe.servings}</span>{" "}
+          {t("cook.kcal")}
         </p>
         <p class="cook__sr" role="status" aria-live="polite" data-servings-status></p>
       </div>
     </div>
     <p class="cook__note" data-amounts-note hidden>
-      Amounts aren't listed for these ingredients, so only servings and calories change.
+      {t("cook.noAmounts")}
     </p>
 
     <div class="cook__cols">
       <div class="cook__col cook__col--gather">
         <div class="cook__subhead">
-          <h3 class="cook__sub">Ingredients</h3>
+          <h3 class="cook__sub">{t("cook.ingredients")}</h3>
           <p class="cook__progress" role="status" data-check-progress hidden></p>
         </div>
         <ul class="cook__ingredients">
@@ -83,12 +86,12 @@ const hasAmounts = recipe.ingredients.some(hasQuantity)
           ))}
         </ul>
         <button type="button" class="cook__clear text-link" data-check-clear hidden>
-          Clear ticks
+          {t("cook.clear")}
         </button>
       </div>
 
       <div class="cook__col cook__col--steps">
-        <h3 class="cook__sub">Steps</h3>
+        <h3 class="cook__sub">{t("cook.steps")}</h3>
         <ol class="cook__steps" data-steps>
           {recipe.instructions.map((step) => (
             <li>{step}</li>
@@ -100,7 +103,7 @@ const hasAmounts = recipe.ingredients.some(hasQuantity)
           data-cook-start
           hidden
         >
-          Start cooking
+          {t("cook.start")}
         </button>
         <CookPager stepCount={recipe.instructions.length} />
       </div>

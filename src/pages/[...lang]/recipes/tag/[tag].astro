@@ -1,0 +1,31 @@
+---
+import ListingPage from "@/components/ListingPage.astro"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { getCatalog } from "@/lib/catalog"
+import { getTagDescription } from "@/lib/config/listingCopy"
+import { listingPaths, type ListingProps } from "@/lib/listing"
+import { localePaths } from "@/lib/localePaths"
+
+export const getStaticPaths = () =>
+  localePaths(async (locale) => {
+    const { tags: groups } = await getCatalog(locale)
+    return listingPaths(groups, "tag", "/recipes/tag/", locale)
+  })
+
+export type Props = ListingProps
+
+const { group, siblings } = Astro.props
+const { locale, t } = useTranslations(Astro)
+---
+
+<ListingPage
+  heading={t("listing.tag.heading", { tag: group.name })}
+  description={getTagDescription(group.key, locale)}
+  path={localizePath(`/recipes/tag/${group.slug}/`, locale)}
+  recipes={group.recipes}
+  parentLabel={t("listing.tag.parent")}
+  parentHref={localizePath("/recipes/tags/", locale)}
+  siblings={siblings}
+  siblingsLabel={t("listing.tag.siblings")}
+/>

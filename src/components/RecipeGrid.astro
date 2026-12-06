@@ -1,10 +1,10 @@
 ---
-import type { Recipe } from "@/lib/api"
+import type { LocalizedRecipe } from "@/lib/localize"
 import RecipeCard from "@/components/RecipeCard.astro"
 import EmptyRecipes from "@/components/EmptyRecipes.astro"
 
 export interface Props {
-  recipes: Recipe[]
+  recipes: LocalizedRecipe[]
   label: string
   isLarge?: boolean
 }

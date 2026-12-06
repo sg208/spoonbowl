@@ -1,10 +1,9 @@
+import { localizePath } from "@/i18n/config"
+import { documentLocale, t, tCount } from "@/i18n/ui"
 import { filterRecipes, type SearchEntry } from "@/lib/search/filterRecipes"
 
-const INDEX_URL = "/search-index.json"
 // WHY: a stalled connection would leave the load promise pending and search dead until reload.
 const INDEX_TIMEOUT_MS = 10_000
-const NO_MATCH_MESSAGE = "No recipes match"
-const UNAVAILABLE_MESSAGE = "Search is unavailable. Keep typing to retry."
 
 export const initSearch = (root: HTMLElement): void => {
   const input = root.querySelector<HTMLInputElement>("[data-search-input]")
@@ -13,6 +12,12 @@ export const initSearch = (root: HTMLElement): void => {
   const status = root.querySelector<HTMLElement>("[data-search-status]")
   const clear = root.querySelector<HTMLButtonElement>("[data-search-clear]")
   if (!input || !list || !empty || !status || !clear) return
+
+  const locale = documentLocale()
+  // One index per language, so results come back in the language of the page.
+  const indexUrl = localizePath("/search-index.json", locale)
+  const noMatchMessage = t(locale, "search.noMatch")
+  const unavailableMessage = t(locale, "search.unavailable")
 
   const state: { index: SearchEntry[] | null; loading: Promise<void> | null; active: number } = {
     index: null,
@@ -56,19 +61,19 @@ export const initSearch = (root: HTMLElement): void => {
       })
     )
     const hasMatches = matches.length > 0
-    empty.textContent = NO_MATCH_MESSAGE
+    empty.textContent = noMatchMessage
     list.hidden = !hasMatches
     empty.hidden = hasMatches
     input.setAttribute("aria-expanded", String(hasMatches))
     status.textContent = hasMatches
-      ? `${matches.length} ${matches.length === 1 ? "recipe" : "recipes"}`
-      : NO_MATCH_MESSAGE
+      ? tCount(locale, "search.found", matches.length)
+      : noMatchMessage
     setActive(-1)
   }
 
   const fetchIndex = async (): Promise<void> => {
     try {
-      const response = await fetch(INDEX_URL, { signal: AbortSignal.timeout(INDEX_TIMEOUT_MS) })
+      const response = await fetch(indexUrl, { signal: AbortSignal.timeout(INDEX_TIMEOUT_MS) })
       if (!response.ok) throw new Error(`search index HTTP ${response.status}`)
       // same-origin build artefact; shape defined by search-index.json.ts
       state.index = (await response.json()) as SearchEntry[]
@@ -100,9 +105,9 @@ export const initSearch = (root: HTMLElement): void => {
     // WHY: the user may have cleared the box while the index was loading.
     if (!input.value.trim()) return
     if (state.index) return render(filterRecipes(state.index, input.value))
-    empty.textContent = UNAVAILABLE_MESSAGE
+    empty.textContent = unavailableMessage
     empty.hidden = false
-    status.textContent = UNAVAILABLE_MESSAGE
+    status.textContent = unavailableMessage
   }
 
   const handleArrow = (event: KeyboardEvent, step: 1 | -1): void => {

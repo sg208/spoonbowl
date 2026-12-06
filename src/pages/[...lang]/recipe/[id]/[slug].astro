@@ -1,0 +1,187 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import CookMode from "@/components/CookMode.astro"
+import RecipeJsonLd from "@/components/RecipeJsonLd.astro"
+import RecipeMeta from "@/components/RecipeMeta.astro"
+import RecipeGrid from "@/components/RecipeGrid.astro"
+import { DEFAULT_LOCALE, localizePath, type Locale } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { cuisinePhrase } from "@/i18n/terms"
+import { getAllCatalogs } from "@/lib/catalog"
+import type { LocalizedRecipe } from "@/lib/localize"
+import { localePaths } from "@/lib/localePaths"
+import { formatRecipeTitle } from "@/lib/seo"
+import { cuisineToSlug, recipePath, slugify } from "@/lib/utils/slug"
+import { totalMinutes } from "@/lib/utils/time"
+
+const REPORT_URL = "https://github.com/sg208/spoonbowl/issues"
+
+export const getStaticPaths = async () => {
+  const catalogs = await getAllCatalogs()
+  return localePaths((locale) => {
+    const { recipes } = catalogs.find((catalog) => catalog.locale === locale)!
+    return recipes.map((recipe) => {
+      // The same recipe in every language, so the language switch and hreflang can point at it.
+      const alternates = Object.fromEntries(
+        catalogs.map((catalog) => [catalog.locale, recipePath(catalog.byId.get(recipe.id)!)])
+      ) as Record<Locale, string>
+      return {
+        params: { id: String(recipe.id), slug: slugify(recipe.name) },
+        props: {
+          recipe,
+          alternates,
+          related: recipes
+            .filter((other) => other.cuisineKey === recipe.cuisineKey && other.id !== recipe.id)
+            .slice(0, 4),
+        },
+      }
+    })
+  })
+}
+
+export interface Props {
+  recipe: LocalizedRecipe
+  related: LocalizedRecipe[]
+  alternates: Record<Locale, string>
+}
+
+const { recipe, related, alternates } = Astro.props
+const { locale, t } = useTranslations(Astro)
+const totalTime = totalMinutes(recipe)
+const mealTypeLine = recipe.mealType.join(" / ").toLocaleLowerCase(locale)
+const summary = t("recipe.summary", {
+  difficulty: recipe.difficulty,
+  difficultyLower: recipe.difficulty.toLocaleLowerCase(locale),
+  cuisine: recipe.cuisine,
+  cuisineLower: recipe.cuisine.toLocaleLowerCase(locale),
+  mealType: mealTypeLine,
+  minutes: totalTime,
+  servings: recipe.servings,
+})
+const description = t("recipe.description", {
+  name: recipe.name,
+  difficultyLower: recipe.difficulty.toLocaleLowerCase(locale),
+  cuisine: recipe.cuisine,
+  cuisineLower: recipe.cuisine.toLocaleLowerCase(locale),
+  minutes: totalTime,
+  servings: recipe.servings,
+})
+const moreParams = {
+  cuisine: recipe.cuisine,
+  cuisinePhrase: cuisinePhrase(locale, recipe.cuisineKey),
+}
+const isTranslated = locale !== DEFAULT_LOCALE
+---
+
+<BaseLayout
+  title={formatRecipeTitle(recipe.name, locale)}
+  description={description}
+  path={recipePath(recipe)}
+  alternates={alternates}
+  image={recipe.image}
+  ogType="article"
+>
+  <RecipeJsonLd slot="head" recipe={recipe} description={description} />
+  <article aria-labelledby="recipe-title">
+    <div class="wrap">
+      <nav aria-label={t("recipe.breadcrumb")} class="pt-6">
+        <ol class="flex flex-wrap items-center gap-x-2 text-small">
+          <li>
+            <a href={localizePath("/", locale)} class="text-link">
+              {t("nav.recipes")}
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a
+              href={localizePath(`/recipes/cuisine/${cuisineToSlug(recipe.cuisineKey)}/`, locale)}
+              class="text-link"
+            >
+              {recipe.cuisine}
+            </a>
+          </li>
+        </ol>
+      </nav>
+      <header class="hero-recipe">
+        <h1 id="recipe-title" class="page-title hero-recipe__title" data-reveal>
+          {recipe.name}
+        </h1>
+        <div class="hero-recipe__photo bowl-mask shutter">
+          <img
+            src={recipe.image}
+            alt={recipe.name}
+            width="400"
+            height="400"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-recipe__facts">
+          <p class="mb-8 max-w-[65ch] text-lead" data-reveal style="--i: 1">
+            {summary}
+          </p>
+          <h2 class="sr-only">{t("recipe.facts")}</h2>
+          <RecipeMeta recipe={recipe} />
+          <a href="#cook-heading" class="bowl-button mt-8" data-reveal style="--i: 2">
+            {t("recipe.cookCta")}
+          </a>
+          {isTranslated && (
+            <p class="muted mt-6 max-w-[65ch] text-small">
+              {t("recipe.translated")}{" "}
+              <a href={REPORT_URL} class="text-link">
+                {t("recipe.translatedReport")}
+              </a>
+            </p>
+          )}
+        </div>
+      </header>
+    </div>
+    <div class="mt-8">
+      <CookMode recipe={recipe} />
+    </div>
+    {related.length > 0 && (
+      <section class="wrap mt-24" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="section-title mb-6" data-reveal>
+          {t("recipe.more", moreParams)}
+        </h2>
+        <RecipeGrid recipes={related} label={t("recipe.moreLabel", moreParams)} isLarge />
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .hero-recipe {
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.5rem 3rem;
+    align-items: center;
+  }
+  .hero-recipe__title {
+    max-width: 20ch;
+  }
+  .hero-recipe__photo {
+    width: 100%;
+    max-width: 34rem;
+    aspect-ratio: 1 / 0.85;
+  }
+  .hero-recipe__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero-recipe {
+      grid-template-columns: 6fr 5fr;
+      gap: 3rem 5rem;
+      padding-block: 2rem 4rem;
+    }
+    .hero-recipe__title {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+    .hero-recipe__photo {
+      max-width: none;
+    }
+  }
+</style>

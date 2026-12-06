@@ -53,8 +53,10 @@ describe("listing copy voice", () => {
       "Indian",
       "Thai",
       "Klingon",
-    ].map(getCuisineDescription),
-    ...["Easy", "Medium", "Hard", "Legendary"].map(getDifficultyDescription),
+    ].map((cuisine) => getCuisineDescription(cuisine)),
+    ...["Easy", "Medium", "Hard", "Legendary"].map((difficulty) =>
+      getDifficultyDescription(difficulty)
+    ),
     ...[
       "Breakfast",
       "Lunch",
@@ -67,11 +69,45 @@ describe("listing copy voice", () => {
       "Main course",
       "Street food",
       "Elevenses",
-    ].map(getMealTypeDescription),
-    ...["Italian", "Side dish", "Vegan", "Pizza"].map(getTagDescription),
+    ].map((mealType) => getMealTypeDescription(mealType)),
+    ...["Italian", "Side dish", "Vegan", "Pizza"].map((tag) => getTagDescription(tag)),
   ]
 
   it.each(samples)("reads plainly: %s", (description) => {
     expect(description).not.toMatch(MARKETING_WORDS)
+  })
+})
+
+describe("listing copy in other languages", () => {
+  it("uses the written Spanish and Dutch copy where it exists", () => {
+    expect(getCuisineDescription("Italian", "es")).toBe(
+      "Pasta, pizza y las salsas de cocción lenta que las acompañan."
+    )
+    expect(getDifficultyDescription("Easy", "nl")).toBe(
+      "Weinig voorbereiding, weinig technieken en moeilijk om mis te gaan."
+    )
+    expect(getMealTypeDescription("Side Dish", "es")).toBe(
+      "Guarniciones para acompañar un plato principal."
+    )
+  })
+
+  it("falls back to a plain sentence in the reader's language", () => {
+    expect(getCuisineDescription("Korean", "es")).toBe(
+      "Recetas de cocina coreana, con ingredientes, pasos y nutrición de cada una."
+    )
+    expect(getCuisineDescription("Korean", "nl")).toContain("Koreaanse keuken")
+    expect(getTagDescription("Pizza", "nl")).toBe("Recepten met het label pizza.")
+  })
+
+  it("keeps the same plain voice (no marketing words, no em dashes)", () => {
+    const MARKETING = /descubre|delicios|irresistible|ontdek|heerlijk|—/i
+    const samples = (["es", "nl"] as const).flatMap((locale) => [
+      getCuisineDescription("Korean", locale),
+      getDifficultyDescription("Hard", locale),
+      getMealTypeDescription("Brunch", locale),
+      getTagDescription("Vegetarian", locale),
+      getTagDescription("Quick", locale),
+    ])
+    samples.forEach((sample) => expect(sample).not.toMatch(MARKETING))
   })
 })

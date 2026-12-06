@@ -22,3 +22,10 @@ describe("describeChecked", () => {
     expect(describeChecked(6, 6)).toBe("All gathered")
   })
 })
+
+describe("describeChecked in other languages", () => {
+  it("speaks the reader's language", () => {
+    expect(describeChecked(2, 6, "es")).toBe("2 de 6 reunidos")
+    expect(describeChecked(6, 6, "nl")).toBe("Alles klaargezet")
+  })
+})

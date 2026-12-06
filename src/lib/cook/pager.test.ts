@@ -21,3 +21,17 @@ describe("describePosition", () => {
     })
   })
 })
+
+describe("describePosition in other languages", () => {
+  it("speaks the reader's language", () => {
+    expect(describePosition(0, 6, "es").counter).toBe("Mise en place")
+    expect(describePosition(2, 6, "es")).toMatchObject({
+      counter: "Paso 2 de 6",
+      nextLabel: "Siguiente",
+    })
+    expect(describePosition(6, 6, "nl")).toMatchObject({
+      counter: "Stap 6 van 6",
+      nextLabel: "Klaar",
+    })
+  })
+})

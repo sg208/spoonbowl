@@ -51,10 +51,10 @@ Astro 7 runs with `@vite-pwa/astro` 1.2 via a `pnpm.peerDependencyRules` overrid
 src/
 ├── pages/                  index, about, privacy, terms, disclaimer, accessibility, 404
 │   ├── gdpr.astro          meta-refresh redirect → /privacy
-│   ├── search-index.json.ts build-time search index endpoint
-│   ├── recipe/[id]/[slug].astro
-│   └── recipes/            cuisines/ cuisine/[cuisine] meal-types/ meal-type/[mealType]
-│                           tags/ tag/[tag] difficulties/ difficulty/[difficulty]
+│   └── [...lang]/          home, search-index.json.ts, recipe/[id]/[slug].astro and recipes/ (cuisines/
+│                           cuisine/[cuisine] meal-types/ meal-type/[mealType] tags/ tag/[tag]
+│                           difficulties/ difficulty/[difficulty]), built for en, /es and /nl
+├── i18n/                   config, ui.{en,es,nl}.ts, terms, listing-copy, recipes.{es,nl}.json
 ├── layouts/BaseLayout.astro
 ├── components/             Navbar, Footer, RecipeCard, RecipeGrid, EmptyRecipes, ListingPage,
 │                           ListingHeader, IndexList, PageHeader, PageHeadPhotos, RecipeMeta, RecipeJsonLd,

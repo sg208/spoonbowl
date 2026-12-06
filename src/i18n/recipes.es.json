@@ -1,0 +1,1037 @@
+{
+  "1": {
+    "name": "Pizza Margarita clásica",
+    "ingredients": [
+      "Masa de pizza",
+      "Salsa de tomate",
+      "Queso mozzarella fresco",
+      "Hojas de albahaca fresca",
+      "Aceite de oliva",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Precalienta el horno a 475°F (245°C).",
+      "Estira la masa de pizza y extiende la salsa de tomate de forma uniforme.",
+      "Cubre con rodajas de mozzarella fresca y hojas de albahaca fresca.",
+      "Rocía con aceite de oliva y sazona con sal y pimienta.",
+      "Hornea en el horno precalentado durante 12-15 minutos o hasta que la corteza esté dorada.",
+      "Corta y sirve caliente."
+    ]
+  },
+  "2": {
+    "name": "Salteado de verduras vegetariano",
+    "ingredients": [
+      "Tofu, en cubos",
+      "Ramilletes de brócoli",
+      "Zanahorias, en rodajas",
+      "Pimientos, en rodajas",
+      "Salsa de soja",
+      "Jengibre, picado",
+      "Ajo, picado",
+      "Aceite de sésamo",
+      "Arroz cocido para servir"
+    ],
+    "instructions": [
+      "En un wok, calienta el aceite de sésamo a fuego medio-alto.",
+      "Añade el jengibre y el ajo picados y saltea hasta que desprendan aroma.",
+      "Añade el tofu en cubos y saltea hasta que esté dorado.",
+      "Añade el brócoli, las zanahorias y los pimientos. Cocina hasta que las verduras estén tiernas pero crujientes.",
+      "Vierte la salsa de soja sobre el salteado y mezcla bien.",
+      "Sirve sobre arroz cocido."
+    ]
+  },
+  "3": {
+    "name": "Galletas con chips de chocolate",
+    "ingredients": [
+      "Harina de trigo común",
+      "Mantequilla, blanda",
+      "Azúcar moreno",
+      "Azúcar blanco",
+      "Huevos",
+      "Extracto de vainilla",
+      "Bicarbonato de sodio",
+      "Sal",
+      "Chips de chocolate"
+    ],
+    "instructions": [
+      "Precalienta el horno a 350°F (175°C).",
+      "En un bol, bate la mantequilla blanda con el azúcar moreno y el azúcar blanco hasta obtener una crema.",
+      "Incorpora los huevos de uno en uno y luego añade el extracto de vainilla.",
+      "Mezcla la harina, el bicarbonato y la sal. Añádelos poco a poco a los ingredientes húmedos.",
+      "Incorpora los chips de chocolate.",
+      "Deja caer cucharadas colmadas de masa sobre bandejas de horno sin engrasar.",
+      "Hornea durante 10-12 minutos o hasta que los bordes estén dorados.",
+      "Deja enfriar las galletas en la bandeja unos minutos antes de pasarlas a una rejilla."
+    ]
+  },
+  "4": {
+    "name": "Pasta Alfredo con pollo",
+    "ingredients": [
+      "Pasta fettuccine",
+      "Pechuga de pollo, en tiras",
+      "Nata para cocinar",
+      "Queso parmesano, rallado",
+      "Ajo, picado",
+      "Mantequilla",
+      "Sal y pimienta al gusto",
+      "Perejil fresco para decorar"
+    ],
+    "instructions": [
+      "Cuece la pasta fettuccine según las instrucciones del paquete.",
+      "En una sartén, saltea el pollo en tiras con la mantequilla hasta que esté bien hecho.",
+      "Añade el ajo picado y cocina hasta que desprenda aroma.",
+      "Vierte la nata y el queso parmesano rallado. Remueve hasta que el queso se derrita.",
+      "Sazona con sal y pimienta al gusto.",
+      "Mezcla la salsa Alfredo con la pasta cocida.",
+      "Decora con perejil fresco antes de servir."
+    ]
+  },
+  "5": {
+    "name": "Pollo con salsa de mango",
+    "ingredients": [
+      "Muslos de pollo",
+      "Mango, en dados",
+      "Cebolla roja, picada fina",
+      "Cilantro, picado",
+      "Zumo de lima",
+      "Jalapeño, picado",
+      "Sal y pimienta al gusto",
+      "Arroz cocido para servir"
+    ],
+    "instructions": [
+      "Sazona los muslos de pollo con sal y pimienta.",
+      "Asa el pollo a la parrilla o al horno hasta que esté bien hecho.",
+      "En un bol, mezcla el mango en dados, la cebolla roja picada, el cilantro, el jalapeño picado y el zumo de lima.",
+      "Corta el pollo cocido en dados y mézclalo con la salsa de mango.",
+      "Sirve sobre arroz cocido."
+    ]
+  },
+  "6": {
+    "name": "Ensalada de quinoa con aguacate",
+    "ingredients": [
+      "Quinoa, cocida",
+      "Aguacate, en dados",
+      "Tomates cherry, partidos por la mitad",
+      "Pepino, en dados",
+      "Pimiento rojo, en dados",
+      "Queso feta, desmenuzado",
+      "Vinagreta de limón",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "En un bol grande, mezcla la quinoa cocida, el aguacate en dados, los tomates cherry partidos, el pepino en dados, el pimiento rojo en dados y el queso feta desmenuzado.",
+      "Rocía con la vinagreta de limón y mezcla bien.",
+      "Sazona con sal y pimienta al gusto.",
+      "Enfría en el frigorífico antes de servir."
+    ]
+  },
+  "7": {
+    "name": "Bruschetta de tomate y albahaca",
+    "ingredients": [
+      "Baguette, en rebanadas",
+      "Tomates, en dados",
+      "Albahaca fresca, picada",
+      "Dientes de ajo, picados",
+      "Glaseado balsámico",
+      "Aceite de oliva",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Precalienta el horno a 375°F (190°C).",
+      "Coloca las rebanadas de baguette en una bandeja de horno y tuéstalas hasta que estén doradas.",
+      "En un bol, mezcla los tomates en dados, la albahaca fresca picada, el ajo picado y un chorrito de aceite de oliva.",
+      "Sazona con sal y pimienta al gusto.",
+      "Cubre cada rebanada de baguette tostada con la mezcla de tomate y albahaca.",
+      "Rocía con el glaseado balsámico antes de servir."
+    ]
+  },
+  "8": {
+    "name": "Salteado de ternera con brócoli",
+    "ingredients": [
+      "Solomillo de ternera, en láminas finas",
+      "Ramilletes de brócoli",
+      "Salsa de soja",
+      "Salsa de ostras",
+      "Aceite de sésamo",
+      "Ajo, picado",
+      "Jengibre, picado",
+      "Maicena",
+      "Arroz blanco cocido para servir"
+    ],
+    "instructions": [
+      "En un bol, mezcla la salsa de soja, la salsa de ostras, el aceite de sésamo y la maicena para preparar la salsa.",
+      "En un wok, saltea la ternera en láminas finas hasta que se dore. Retírala del wok.",
+      "En el mismo wok, saltea el brócoli, el ajo picado y el jengibre picado.",
+      "Vuelve a poner la ternera en el wok y vierte la salsa sobre la mezcla.",
+      "Remueve hasta que todo esté cubierto y caliente.",
+      "Sirve sobre arroz blanco cocido."
+    ]
+  },
+  "9": {
+    "name": "Ensalada caprese",
+    "ingredients": [
+      "Tomates, en rodajas",
+      "Queso mozzarella fresco, en rodajas",
+      "Hojas de albahaca fresca",
+      "Glaseado balsámico",
+      "Aceite de oliva virgen extra",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Coloca en una fuente rodajas de tomate y de mozzarella fresca de forma alterna.",
+      "Intercala hojas de albahaca fresca entre las rodajas.",
+      "Rocía con el glaseado balsámico y el aceite de oliva virgen extra.",
+      "Sazona con sal y pimienta al gusto.",
+      "Sirve de inmediato como una ensalada refrescante."
+    ]
+  },
+  "10": {
+    "name": "Pasta con gambas al ajillo",
+    "ingredients": [
+      "Pasta linguine",
+      "Gambas, peladas y sin el hilo intestinal",
+      "Ajo, picado",
+      "Vino blanco",
+      "Zumo de limón",
+      "Copos de pimiento rojo",
+      "Perejil fresco, picado",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Cuece la pasta linguine según las instrucciones del paquete.",
+      "En una sartén, saltea el ajo picado en aceite de oliva hasta que desprenda aroma.",
+      "Añade las gambas y cocina hasta que estén rosadas y opacas.",
+      "Vierte el vino blanco y el zumo de limón. Cuece a fuego lento hasta que la salsa espese un poco.",
+      "Sazona con los copos de pimiento rojo, sal y pimienta.",
+      "Mezcla el linguine cocido con la salsa de gambas.",
+      "Decora con perejil fresco picado antes de servir."
+    ]
+  },
+  "11": {
+    "name": "Biryani de pollo",
+    "ingredients": [
+      "Arroz basmati",
+      "Pollo, en trozos",
+      "Cebollas, en rodajas finas",
+      "Tomates, picados",
+      "Yogur",
+      "Pasta de jengibre y ajo",
+      "Masala para biryani",
+      "Guindillas verdes, en rodajas",
+      "Hojas de cilantro fresco",
+      "Hojas de menta",
+      "Ghee",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "Marina el pollo con el yogur, la pasta de jengibre y ajo, el masala para biryani y la sal.",
+      "En una olla, saltea las cebollas en rodajas hasta que estén doradas. Aparta la mitad para después.",
+      "Pon en la olla capas de pollo marinado, tomates picados, la mitad de la cebolla frita y arroz.",
+      "Cubre con ghee, las guindillas verdes, las hojas de cilantro fresco, las hojas de menta y el resto de la cebolla frita.",
+      "Tapa y cocina a fuego lento hasta que el arroz esté bien cocido y aromático.",
+      "Sirve caliente, decorado con más cilantro y hojas de menta."
+    ]
+  },
+  "12": {
+    "name": "Karahi de pollo",
+    "ingredients": [
+      "Pollo, en trozos",
+      "Tomates, picados",
+      "Guindillas verdes, en rodajas",
+      "Jengibre, en juliana",
+      "Ajo, picado",
+      "Cilantro en polvo",
+      "Comino en polvo",
+      "Chile rojo en polvo",
+      "Garam masala",
+      "Aceite de cocina",
+      "Hojas de cilantro fresco",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "En un wok (karahi), calienta el aceite y saltea el ajo picado hasta que esté dorado.",
+      "Añade los trozos de pollo y cocina hasta que se doren por todos los lados.",
+      "Añade los tomates picados, las guindillas verdes, el jengibre y las especias. Cocina hasta que los tomates estén blandos.",
+      "Tapa y cuece a fuego lento hasta que el pollo esté tierno y el aceite se separe del masala.",
+      "Decora con hojas de cilantro fresco y sirve caliente con naan o arroz."
+    ]
+  },
+  "13": {
+    "name": "Aloo keema",
+    "ingredients": [
+      "Carne de ternera picada",
+      "Patatas, peladas y en dados",
+      "Cebollas, picadas finas",
+      "Tomates, picados",
+      "Pasta de jengibre y ajo",
+      "Comino en polvo",
+      "Cilantro en polvo",
+      "Cúrcuma en polvo",
+      "Chile rojo en polvo",
+      "Aceite de cocina",
+      "Hojas de cilantro fresco",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "En una sartén, calienta el aceite y saltea las cebollas picadas hasta que estén doradas.",
+      "Añade la pasta de jengibre y ajo y saltea hasta que desprenda aroma.",
+      "Añade la carne picada y cocina hasta que se dore. Escurre el exceso de aceite si hace falta.",
+      "Añade las patatas en dados, los tomates picados y las especias. Mezcla bien.",
+      "Tapa y cuece a fuego lento hasta que las patatas estén tiernas y el masala bien cocinado.",
+      "Decora con hojas de cilantro fresco y sirve caliente con naan o arroz."
+    ]
+  },
+  "14": {
+    "name": "Kebabs chapli",
+    "ingredients": [
+      "Carne de ternera picada",
+      "Cebollas, picadas finas",
+      "Tomates, picados finos",
+      "Guindillas verdes, picadas",
+      "Hojas de cilantro, picadas",
+      "Granos de granada",
+      "Pasta de jengibre y ajo",
+      "Comino en polvo",
+      "Cilantro en polvo",
+      "Chile rojo en polvo",
+      "Huevo",
+      "Aceite de cocina",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "En un bol grande, mezcla la carne picada, las cebollas, los tomates, las guindillas verdes, las hojas de cilantro y los granos de granada.",
+      "Añade la pasta de jengibre y ajo, el comino, el cilantro en polvo, el chile rojo en polvo y la sal. Mezcla bien.",
+      "Añade un huevo para ligar la mezcla y forma kebabs redondos y planos.",
+      "Calienta el aceite en una sartén y fríe los kebabs por ambos lados hasta que se doren.",
+      "Sirve caliente con naan o chutney de menta."
+    ]
+  },
+  "15": {
+    "name": "Saag (espinacas) con makki di roti",
+    "ingredients": [
+      "Hojas de mostaza, lavadas y picadas",
+      "Espinacas, lavadas y picadas",
+      "Harina de maíz (makki ka atta)",
+      "Cebollas, picadas finas",
+      "Guindillas verdes, picadas",
+      "Jengibre, rallado",
+      "Ghee",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "Hierve las hojas de mostaza y las espinacas hasta que estén tiernas. Escurre y tritura hasta obtener una pasta gruesa.",
+      "En una sartén, saltea con ghee las cebollas picadas, las guindillas verdes y el jengibre rallado hasta que estén dorados.",
+      "Añade la pasta de verduras y cocina hasta que espese.",
+      "Mientras tanto, amasa la harina de maíz con agua para hacer una masa. Estírala en rotis (panes planos).",
+      "Cocina los rotis en una plancha hasta que estén dorados.",
+      "Sirve el saag caliente con el makki di roti y una cucharada de ghee."
+    ]
+  },
+  "16": {
+    "name": "Sopa de ramen japonesa",
+    "ingredients": [
+      "Fideos de ramen",
+      "Caldo de pollo",
+      "Salsa de soja",
+      "Mirin",
+      "Aceite de sésamo",
+      "Champiñones shiitake, en láminas",
+      "Bok choy, picado",
+      "Cebolletas, en rodajas",
+      "Huevos pasados por agua",
+      "Láminas de pollo a la plancha",
+      "Alga noruega (nori)"
+    ],
+    "instructions": [
+      "Cuece los fideos de ramen según las instrucciones del paquete y resérvalos.",
+      "En una olla, mezcla el caldo de pollo, la salsa de soja, el mirin y el aceite de sésamo. Lleva a fuego lento.",
+      "Añade los champiñones shiitake en láminas y el bok choy picado. Cocina hasta que las verduras estén tiernas.",
+      "Reparte los fideos cocidos en los cuencos y vierte el caldo caliente por encima.",
+      "Cubre con las cebolletas, los huevos pasados por agua, las láminas de pollo a la plancha y el nori.",
+      "Sirve caliente y disfruta de este auténtico ramen japonés."
+    ]
+  },
+  "17": {
+    "name": "Tajín marroquí de garbanzos",
+    "ingredients": [
+      "Garbanzos, cocidos",
+      "Tomates, picados",
+      "Zanahorias, en dados",
+      "Cebollas, picadas finas",
+      "Ajo, picado",
+      "Comino",
+      "Cilantro",
+      "Canela",
+      "Pimentón",
+      "Caldo de verduras",
+      "Aceitunas",
+      "Cilantro fresco, picado"
+    ],
+    "instructions": [
+      "En un tajín o en una olla grande, saltea las cebollas picadas y el ajo picado hasta que se ablanden.",
+      "Añade las zanahorias en dados, los tomates picados y los garbanzos cocidos.",
+      "Sazona con comino, cilantro, canela y pimentón. Remueve para que se impregnen.",
+      "Vierte el caldo de verduras y lleva a fuego lento. Cocina hasta que las zanahorias estén tiernas.",
+      "Añade las aceitunas y decora con cilantro fresco antes de servir.",
+      "Sirve este sabroso plato marroquí con cuscús o pan crujiente."
+    ]
+  },
+  "18": {
+    "name": "Bibimbap coreano",
+    "ingredients": [
+      "Arroz blanco cocido",
+      "Bulgogi de ternera (láminas de ternera marinadas y a la plancha)",
+      "Zanahorias, en juliana y salteadas",
+      "Espinacas, escaldadas y sazonadas",
+      "Calabacín, en rodajas y a la plancha",
+      "Brotes de soja, escaldados",
+      "Huevo frito",
+      "Gochujang (pasta coreana de pimiento rojo)",
+      "Aceite de sésamo",
+      "Semillas de sésamo tostadas"
+    ],
+    "instructions": [
+      "Coloca el arroz blanco cocido en un bol.",
+      "Cubre con el bulgogi de ternera, las zanahorias salteadas, las espinacas sazonadas, el calabacín a la plancha y los brotes de soja escaldados.",
+      "Pon un huevo frito encima y rocía con gochujang y aceite de sésamo.",
+      "Espolvorea con semillas de sésamo tostadas antes de servir.",
+      "Mézclalo todo antes de disfrutar de este delicioso bibimbap coreano.",
+      "Puedes personalizarlo con más verduras o proteína."
+    ]
+  },
+  "19": {
+    "name": "Musaka griega",
+    "ingredients": [
+      "Berenjenas, en rodajas",
+      "Carne picada de cordero o ternera",
+      "Cebollas, picadas finas",
+      "Ajo, picado",
+      "Tomates, triturados",
+      "Vino tinto",
+      "Canela",
+      "Pimienta de Jamaica",
+      "Nuez moscada",
+      "Aceite de oliva",
+      "Leche",
+      "Harina",
+      "Queso parmesano",
+      "Yemas de huevo"
+    ],
+    "instructions": [
+      "Precalienta el horno a 375°F (190°C).",
+      "Saltea las berenjenas en rodajas con aceite de oliva hasta que se doren. Resérvalas.",
+      "En la misma sartén, cocina las cebollas picadas y el ajo picado hasta que se ablanden.",
+      "Añade la carne picada de cordero o ternera y dórala. Incorpora los tomates triturados, el vino tinto y las especias.",
+      "En un cazo aparte, prepara la bechamel: derrite mantequilla, incorpora la harina con unas varillas, añade la leche y cocina hasta que espese.",
+      "Retira del fuego y añade el queso parmesano y las yemas de huevo.",
+      "En una fuente de horno, haz capas de berenjenas y de la mezcla de carne. Cubre con la bechamel.",
+      "Hornea durante 40-45 minutos hasta que esté dorada. Deja enfriar antes de cortar.",
+      "Sirve las porciones de musaka templadas y disfruta de este clásico griego."
+    ]
+  },
+  "20": {
+    "name": "Pollo a la mantequilla (Murgh Makhani)",
+    "ingredients": [
+      "Muslos de pollo, sin hueso ni piel",
+      "Yogur",
+      "Pasta de jengibre y ajo",
+      "Garam masala",
+      "Chile rojo de Cachemira en polvo",
+      "Puré de tomate",
+      "Mantequilla",
+      "Nata para cocinar",
+      "Kasuri methi (hojas secas de fenogreco)",
+      "Azúcar",
+      "Sal al gusto"
+    ],
+    "instructions": [
+      "Marina los muslos de pollo en una mezcla de yogur, pasta de jengibre y ajo, garam masala y chile rojo de Cachemira en polvo.",
+      "En una sartén, derrite la mantequilla y saltea el pollo marinado hasta que se dore.",
+      "Añade el puré de tomate y cocina hasta que el aceite se separe. Incorpora la nata.",
+      "Espolvorea el kasuri methi, el azúcar y la sal. Cuece a fuego lento hasta que el pollo esté bien hecho.",
+      "Sirve este cremoso pollo a la mantequilla con arroz o con naan para una experiencia auténtica pakistaní/india."
+    ]
+  },
+  "21": {
+    "name": "Curry verde tailandés",
+    "ingredients": [
+      "Muslos de pollo, sin hueso ni piel",
+      "Pasta de curry verde",
+      "Leche de coco",
+      "Salsa de pescado",
+      "Azúcar",
+      "Berenjena, en rodajas",
+      "Pimientos, en rodajas",
+      "Hojas de albahaca",
+      "Arroz jazmín para servir"
+    ],
+    "instructions": [
+      "En una olla, cuece a fuego lento la pasta de curry verde en la leche de coco.",
+      "Añade el pollo, la salsa de pescado y el azúcar. Cocina hasta que el pollo esté tierno.",
+      "Incorpora la berenjena y los pimientos en rodajas. Cuece a fuego lento hasta que las verduras estén cocidas.",
+      "Decora con hojas de albahaca fresca.",
+      "Sirve caliente sobre arroz jazmín y disfruta de este clásico tailandés."
+    ]
+  },
+  "22": {
+    "name": "Lassi de mango",
+    "ingredients": [
+      "Mango maduro, pelado y en dados",
+      "Yogur",
+      "Leche",
+      "Miel",
+      "Cardamomo en polvo",
+      "Cubitos de hielo"
+    ],
+    "instructions": [
+      "En una batidora, mezcla el mango en dados, el yogur, la leche, la miel y el cardamomo en polvo.",
+      "Bate hasta obtener una textura suave y cremosa.",
+      "Añade los cubitos de hielo y vuelve a batir hasta que el lassi esté frío.",
+      "Sirve en vasos y decora con una pizca de cardamomo.",
+      "Disfruta de este refrescante lassi de mango."
+    ]
+  },
+  "23": {
+    "name": "Tiramisú italiano",
+    "ingredients": [
+      "Espresso, preparado y frío",
+      "Soletillas",
+      "Queso mascarpone",
+      "Nata para montar",
+      "Azúcar",
+      "Cacao en polvo"
+    ],
+    "instructions": [
+      "En un bol, monta la nata hasta que forme picos firmes.",
+      "En otro bol, mezcla el queso mascarpone y el azúcar hasta que quede suave.",
+      "Incorpora con cuidado la nata montada a la mezcla de mascarpone.",
+      "Moja las soletillas en el espresso y colócalas en capas en una fuente.",
+      "Extiende una capa de la mezcla de mascarpone sobre las soletillas.",
+      "Repite las capas y termina con una capa de cacao en polvo.",
+      "Enfría en el frigorífico durante unas horas antes de servir.",
+      "Date el gusto con este clásico tiramisú italiano."
+    ]
+  },
+  "24": {
+    "name": "Kebabs turcos",
+    "ingredients": [
+      "Carne picada de cordero o ternera",
+      "Cebollas, ralladas",
+      "Ajo, picado",
+      "Perejil, picado fino",
+      "Comino",
+      "Cilantro",
+      "Copos de pimiento rojo",
+      "Sal y pimienta al gusto",
+      "Pan plano para servir",
+      "Salsa de tahini"
+    ],
+    "instructions": [
+      "En un bol, mezcla la carne picada, las cebollas ralladas, el ajo picado, el perejil picado y las especias.",
+      "Da forma de kebab a la mezcla y ásala a la parrilla hasta que esté bien hecha.",
+      "Sirve los kebabs sobre pan plano con un chorrito de salsa de tahini.",
+      "Disfruta de estos sabrosos kebabs turcos con tus acompañamientos favoritos."
+    ]
+  },
+  "25": {
+    "name": "Batido de arándanos y plátano",
+    "ingredients": [
+      "Arándanos, frescos o congelados",
+      "Plátano, pelado y en rodajas",
+      "Yogur griego",
+      "Leche de almendras",
+      "Miel",
+      "Semillas de chía (opcional)"
+    ],
+    "instructions": [
+      "En una batidora, mezcla los arándanos, el plátano, el yogur griego, la leche de almendras y la miel.",
+      "Bate hasta obtener una textura suave y cremosa.",
+      "Añade las semillas de chía para un extra de nutrientes y bate brevemente.",
+      "Sirve en un vaso y disfruta de este nutritivo batido de arándanos y plátano."
+    ]
+  },
+  "26": {
+    "name": "Maíz callejero mexicano (elote)",
+    "ingredients": [
+      "Mazorcas de maíz",
+      "Mayonesa",
+      "Queso cotija, desmenuzado",
+      "Chile en polvo",
+      "Gajos de lima"
+    ],
+    "instructions": [
+      "Asa las mazorcas a la parrilla o al horno hasta que los granos se doren.",
+      "Unta cada mazorca con mayonesa y espolvorea con queso cotija desmenuzado y chile en polvo.",
+      "Sirve con gajos de lima para exprimir por encima.",
+      "Disfruta de este delicioso y sabroso maíz callejero mexicano."
+    ]
+  },
+  "27": {
+    "name": "Borscht ruso",
+    "ingredients": [
+      "Remolachas, peladas y ralladas",
+      "Repollo, en tiras",
+      "Patatas, en dados",
+      "Cebollas, picadas finas",
+      "Zanahorias, ralladas",
+      "Concentrado de tomate",
+      "Caldo de ternera o de verduras",
+      "Ajo, picado",
+      "Hojas de laurel",
+      "Nata agria para servir"
+    ],
+    "instructions": [
+      "En una olla, saltea las cebollas picadas y el ajo hasta que se ablanden.",
+      "Añade las remolachas ralladas, el repollo, las patatas en dados, las zanahorias ralladas y el concentrado de tomate.",
+      "Vierte el caldo y añade las hojas de laurel. Cuece a fuego lento hasta que las verduras estén tiernas.",
+      "Sirve caliente con una cucharada de nata agria por encima.",
+      "Disfruta de los sabores reconfortantes y contundentes del borscht ruso."
+    ]
+  },
+  "28": {
+    "name": "Masala dosa del sur de la India",
+    "ingredients": [
+      "Masa de dosa (masa fermentada de arroz y urad dal)",
+      "Patatas, cocidas y machacadas",
+      "Cebollas, picadas finas",
+      "Semillas de mostaza",
+      "Semillas de comino",
+      "Hojas de curry",
+      "Cúrcuma en polvo",
+      "Guindillas verdes, picadas",
+      "Ghee",
+      "Chutney de coco para servir"
+    ],
+    "instructions": [
+      "En una sartén, calienta el ghee y añade las semillas de mostaza, las semillas de comino y las hojas de curry.",
+      "Añade las cebollas picadas, las guindillas verdes y la cúrcuma en polvo. Saltea hasta que las cebollas estén doradas.",
+      "Incorpora las patatas cocidas y machacadas. Cocina hasta que todo esté bien integrado y sazonado.",
+      "Extiende la masa de dosa sobre una plancha caliente para hacer tortitas finas.",
+      "Pon una cucharada de la mezcla de patata en el centro, dobla y sirve caliente.",
+      "Acompaña con chutney de coco para una deliciosa comida del sur de la India."
+    ]
+  },
+  "29": {
+    "name": "Wrap libanés de falafel",
+    "ingredients": [
+      "Bolitas de falafel",
+      "Wraps integrales o normales",
+      "Tomates, en dados",
+      "Pepinos, en rodajas",
+      "Cebollas rojas, en rodajas finas",
+      "Lechuga, en tiras",
+      "Salsa de tahini",
+      "Perejil fresco, picado"
+    ],
+    "instructions": [
+      "Calienta las bolitas de falafel según las instrucciones del paquete.",
+      "Coloca una buena ración de falafel en el centro de cada wrap.",
+      "Cubre con los tomates en dados, los pepinos en rodajas, las cebollas rojas, la lechuga en tiras y el perejil fresco.",
+      "Rocía con la salsa de tahini y enrolla bien apretado.",
+      "Disfruta de este wrap libanés de falafel lleno de ingredientes frescos y sabrosos."
+    ]
+  },
+  "30": {
+    "name": "Caipirinha brasileña",
+    "ingredients": [
+      "Cachaça (aguardiente brasileño de caña de azúcar)",
+      "Lima, cortada en gajos",
+      "Azúcar granulado",
+      "Cubitos de hielo"
+    ],
+    "instructions": [
+      "En un vaso, machaca los gajos de lima con el azúcar granulado para liberar el jugo.",
+      "Llena el vaso con cubitos de hielo.",
+      "Vierte la cachaça sobre el hielo y remueve bien.",
+      "Bebe y disfruta del sabor refrescante de la caipirinha brasileña.",
+      "Ajusta el azúcar y la lima a tu gusto."
+    ]
+  },
+  "31": {
+    "name": "Patatas bravas españolas",
+    "ingredients": [
+      "Patatas, en dados",
+      "Aceite de oliva",
+      "Ajo, picado",
+      "Pimentón ahumado",
+      "Salsa de tomate",
+      "Mayonesa",
+      "Salsa picante",
+      "Perejil fresco, picado"
+    ],
+    "instructions": [
+      "Precalienta el horno a 425°F (220°C).",
+      "Mezcla las patatas en dados con el aceite de oliva, el ajo picado y el pimentón ahumado. Asa hasta que estén crujientes.",
+      "En un cazo pequeño, calienta la salsa de tomate, la mayonesa y la salsa picante. Remueve hasta que esté tibia.",
+      "Rocía las patatas asadas con la salsa y decora con perejil fresco.",
+      "Sirve estas sabrosas patatas bravas españolas como un delicioso aperitivo."
+    ]
+  },
+  "32": {
+    "name": "Rollitos de primavera vietnamitas frescos",
+    "ingredients": [
+      "Obleas de papel de arroz",
+      "Gambas, cocidas y en láminas",
+      "Fideos de arroz finos, cocidos",
+      "Hojas de lechuga",
+      "Zanahorias, en juliana",
+      "Pepino, en juliana",
+      "Hojas de menta fresca",
+      "Salsa de cacahuete para mojar"
+    ],
+    "instructions": [
+      "Moja las obleas de papel de arroz en agua tibia para ablandarlas.",
+      "Coloca una oblea sobre una superficie plana y rellénala con las gambas, los fideos de arroz, la lechuga, las zanahorias, el pepino y las hojas de menta.",
+      "Dobla los lados de la oblea y enrolla bien apretado para sellar.",
+      "Sirve estos rollitos de primavera vietnamitas frescos con salsa de cacahuete.",
+      "Disfruta de estos rollitos ligeros y refrescantes como un delicioso aperitivo o tentempié."
+    ]
+  },
+  "33": {
+    "name": "Ensalada mediterránea de quinoa",
+    "ingredients": [
+      "Quinoa, cocida",
+      "Tomates cherry, partidos por la mitad",
+      "Pepino, en dados",
+      "Aceitunas kalamata, en rodajas",
+      "Cebolla roja, picada fina",
+      "Queso feta, desmenuzado",
+      "Perejil fresco, picado",
+      "Vinagreta de limón"
+    ],
+    "instructions": [
+      "En un bol grande, mezcla la quinoa cocida, los tomates cherry, el pepino, las aceitunas, la cebolla roja, el queso feta y el perejil.",
+      "Rocía con la vinagreta de limón y mezcla bien.",
+      "Enfría antes de servir. Esta ensalada mediterránea de quinoa es perfecta como guarnición refrescante."
+    ]
+  },
+  "34": {
+    "name": "Helado japonés de té verde matcha",
+    "ingredients": [
+      "Nata para montar",
+      "Leche entera",
+      "Azúcar granulado",
+      "Té verde matcha en polvo",
+      "Yemas de huevo"
+    ],
+    "instructions": [
+      "En un cazo, calienta la nata, la leche entera y el azúcar granulado hasta que empiece a humear.",
+      "Incorpora el té verde matcha en polvo con unas varillas hasta que se integre del todo.",
+      "En otro bol, bate las yemas de huevo. Vierte poco a poco la mezcla caliente de leche sobre las yemas sin dejar de batir.",
+      "Devuelve la mezcla al cazo y calienta hasta que espese. No dejes que hierva.",
+      "Cuela la mezcla y deja que se enfríe. Bate en una heladera según las instrucciones del fabricante.",
+      "Congela hasta que esté firme. Disfruta de la cremosidad de este helado japonés de té verde matcha."
+    ]
+  },
+  "35": {
+    "name": "Brigadeiros brasileños de chocolate",
+    "ingredients": [
+      "Leche condensada azucarada",
+      "Cacao en polvo",
+      "Mantequilla sin sal",
+      "Fideos de chocolate"
+    ],
+    "instructions": [
+      "En un cazo, mezcla la leche condensada, el cacao en polvo y la mantequilla sin sal.",
+      "Cocina a fuego medio, removiendo sin parar, hasta que la mezcla espese y se despegue del cazo.",
+      "Deja enfriar la mezcla. Engrasa tus manos con mantequilla y forma bolitas pequeñas.",
+      "Reboza los brigadeiros en fideos de chocolate.",
+      "Estos brigadeiros brasileños de chocolate son un dulce delicioso."
+    ]
+  },
+  "36": {
+    "name": "Enchiladas mexicanas de pollo",
+    "ingredients": [
+      "Pechugas de pollo, cocidas y deshebradas",
+      "Tortillas de maíz",
+      "Salsa para enchiladas",
+      "Frijoles negros, escurridos y enjuagados",
+      "Granos de maíz",
+      "Mezcla de quesos mexicanos rallados",
+      "Cilantro fresco, picado",
+      "Nata agria para servir"
+    ],
+    "instructions": [
+      "Precalienta el horno a 375°F (190°C).",
+      "En un bol, mezcla el pollo deshebrado con los frijoles negros, el maíz y el cilantro picado.",
+      "Rellena cada tortilla de maíz con la mezcla de pollo y enróllala bien apretada.",
+      "Coloca las enchiladas enrolladas en una fuente de horno, cúbrelas con la salsa para enchiladas y espolvorea con el queso rallado.",
+      "Hornea hasta que el queso se derrita y burbujee.",
+      "Sirve caliente con una cucharada de nata agria. Disfruta de estas deliciosas enchiladas mexicanas de pollo."
+    ]
+  },
+  "37": {
+    "name": "Curry tailandés de gambas con coco",
+    "ingredients": [
+      "Gambas, peladas y sin el hilo intestinal",
+      "Leche de coco",
+      "Pasta de curry rojo",
+      "Salsa de pescado",
+      "Azúcar",
+      "Pimientos, en rodajas",
+      "Calabacín, en rodajas",
+      "Hojas de albahaca fresca",
+      "Arroz jazmín para servir"
+    ],
+    "instructions": [
+      "En una sartén, cuece a fuego lento la leche de coco con la pasta de curry rojo, la salsa de pescado y el azúcar.",
+      "Añade los pimientos y el calabacín en rodajas. Cocina hasta que las verduras estén tiernas.",
+      "Añade las gambas y cocina hasta que se pongan rosadas y opacas.",
+      "Incorpora las hojas de albahaca fresca.",
+      "Sirve este curry tailandés de gambas con coco sobre arroz jazmín para una comida llena de sabor."
+    ]
+  },
+  "38": {
+    "name": "Espanakopita griega",
+    "ingredients": [
+      "Masa filo",
+      "Espinacas, picadas y cocidas",
+      "Queso feta, desmenuzado",
+      "Cebollas, picadas finas",
+      "Huevos",
+      "Aceite de oliva",
+      "Eneldo, picado",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Precalienta el horno a 375°F (190°C).",
+      "En un bol, mezcla las espinacas cocidas y picadas con el queso feta desmenuzado, las cebollas picadas, los huevos batidos, el aceite de oliva, el eneldo, la sal y la pimienta.",
+      "Coloca hojas de masa filo en capas en una fuente de horno, pincelando cada capa con aceite de oliva.",
+      "Extiende la mezcla de espinacas y feta sobre las capas de filo.",
+      "Cubre con más capas de filo, pincelando cada una con aceite de oliva.",
+      "Hornea hasta que esté dorada. Corta y sirve esta deliciosa espanakopita griega."
+    ]
+  },
+  "39": {
+    "name": "Ensalada marroquí de cuscús",
+    "ingredients": [
+      "Cuscús, cocido",
+      "Garbanzos, cocidos",
+      "Tomates cherry, partidos por la mitad",
+      "Pepino, en dados",
+      "Cebolla roja, picada fina",
+      "Hojas de menta fresca, picadas",
+      "Queso feta, desmenuzado",
+      "Vinagreta de limón"
+    ],
+    "instructions": [
+      "En un bol grande, mezcla el cuscús cocido, los garbanzos, los tomates cherry, el pepino, la cebolla roja, las hojas de menta y el queso feta desmenuzado.",
+      "Rocía con la vinagreta de limón y mezcla bien.",
+      "Enfría antes de servir. Esta ensalada marroquí de cuscús es una guarnición refrescante."
+    ]
+  },
+  "40": {
+    "name": "Mojito clásico",
+    "ingredients": [
+      "Hojas de menta fresca",
+      "Lima, cortada en gajos",
+      "Azúcar granulado",
+      "Ron blanco",
+      "Agua con gas",
+      "Cubitos de hielo"
+    ],
+    "instructions": [
+      "En un vaso, machaca las hojas de menta fresca con el azúcar granulado y los gajos de lima para liberar los sabores.",
+      "Añade el ron blanco y remueve bien.",
+      "Llena el vaso con cubitos de hielo y completa con agua con gas.",
+      "Remueve con suavidad y decora con una ramita de menta.",
+      "Bebe y disfruta del sabor clásico y refrescante de un mojito."
+    ]
+  },
+  "41": {
+    "name": "Bruschetta caprese",
+    "ingredients": [
+      "Baguette, en rebanadas",
+      "Tomates, en dados",
+      "Mozzarella fresca, en rodajas",
+      "Hojas de albahaca fresca",
+      "Glaseado balsámico",
+      "Aceite de oliva",
+      "Ajo, picado",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Precalienta el grill del horno.",
+      "Coloca las rebanadas de baguette en una bandeja de horno y tuéstalas bajo el grill hasta que estén doradas.",
+      "En un bol, mezcla los tomates en dados, la mozzarella fresca en rodajas, el ajo picado y la albahaca fresca picada.",
+      "Rocía con aceite de oliva y glaseado balsámico, y sazona con sal y pimienta.",
+      "Pon una cucharada de la mezcla de tomate y mozzarella sobre las rebanadas de baguette tostadas.",
+      "Sirve estas deliciosas bruschettas caprese como un aperitivo rápido y sabroso."
+    ]
+  },
+  "42": {
+    "name": "Salteado de pollo teriyaki",
+    "ingredients": [
+      "Pechuga de pollo, en láminas finas",
+      "Ramilletes de brócoli",
+      "Pimientos, en rodajas",
+      "Zanahorias, en juliana",
+      "Salsa de soja",
+      "Salsa teriyaki",
+      "Aceite de sésamo",
+      "Ajo, picado",
+      "Jengibre, rallado",
+      "Arroz cocido para servir"
+    ],
+    "instructions": [
+      "En un wok o una sartén, calienta el aceite de sésamo y saltea el ajo picado y el jengibre rallado hasta que desprendan aroma.",
+      "Añade el pollo en láminas finas y cocina hasta que se dore.",
+      "Incorpora el brócoli, los pimientos en rodajas y las zanahorias en juliana. Cocina hasta que las verduras estén tiernas pero crujientes.",
+      "Vierte la salsa de soja y la salsa teriyaki sobre el salteado. Mezcla bien.",
+      "Sirve este rápido salteado de pollo teriyaki sobre arroz cocido para una comida deliciosa."
+    ]
+  },
+  "43": {
+    "name": "Salsa de mango y aguacate",
+    "ingredients": [
+      "Mango, en dados",
+      "Aguacate, en dados",
+      "Cebolla roja, picada fina",
+      "Cilantro, picado",
+      "Zumo de lima",
+      "Sal y pimienta al gusto",
+      "Chips de tortilla para servir"
+    ],
+    "instructions": [
+      "En un bol, mezcla el mango en dados, el aguacate en dados, la cebolla roja picada fina y el cilantro picado.",
+      "Rocía con zumo de lima fresco y sazona con sal y pimienta. Mezcla con cuidado.",
+      "Sirve esta refrescante salsa de mango y aguacate con chips de tortilla como tentempié rápido y sabroso."
+    ]
+  },
+  "44": {
+    "name": "Salteado de gambas y espárragos",
+    "ingredients": [
+      "Gambas, peladas y sin el hilo intestinal",
+      "Espárragos, limpios y cortados en trozos",
+      "Salsa de soja",
+      "Aceite de sésamo",
+      "Ajo, picado",
+      "Jengibre, rallado",
+      "Copos de pimiento rojo",
+      "Cebolletas, en rodajas",
+      "Fideos o arroz cocidos para servir"
+    ],
+    "instructions": [
+      "En un wok o una sartén, calienta el aceite de sésamo y saltea el ajo picado, el jengibre rallado y los copos de pimiento rojo hasta que desprendan aroma.",
+      "Añade las gambas y cocina hasta que se pongan rosadas y opacas.",
+      "Incorpora los espárragos en trozos y cocina hasta que estén tiernos pero crujientes.",
+      "Vierte la salsa de soja sobre el salteado y mezcla bien.",
+      "Sirve este rápido salteado de gambas y espárragos sobre fideos o arroz cocidos."
+    ]
+  },
+  "45": {
+    "name": "Pizza Margarita italiana",
+    "ingredients": [
+      "Masa de pizza",
+      "Tomates, en rodajas finas",
+      "Mozzarella fresca, en rodajas",
+      "Hojas de albahaca fresca",
+      "Aceite de oliva",
+      "Ajo, picado",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "Precalienta el horno a la temperatura más alta que alcance.",
+      "Estira la masa de pizza sobre una superficie enharinada y pásala a una piedra para pizza o a una bandeja de horno.",
+      "Pincela la masa con aceite de oliva y esparce el ajo picado por encima.",
+      "Coloca los tomates en rodajas finas y las rodajas de mozzarella fresca sobre la masa.",
+      "Hornea hasta que la corteza esté dorada y el queso se haya derretido y burbujee.",
+      "Cubre con hojas de albahaca fresca y sazona con sal y pimienta. Corta y sirve esta clásica pizza Margarita."
+    ]
+  },
+  "46": {
+    "name": "Pasta al pesto con tomates cherry",
+    "ingredients": [
+      "Pasta penne",
+      "Salsa pesto de albahaca",
+      "Tomates cherry, partidos por la mitad",
+      "Queso parmesano, rallado",
+      "Sal y pimienta negra al gusto"
+    ],
+    "instructions": [
+      "Cuece la pasta penne según las instrucciones del paquete. Escurre y reserva.",
+      "En una sartén, calienta la salsa pesto de albahaca. Añade la pasta cocida y mezcla para que se cubra de forma uniforme.",
+      "Añade los tomates cherry partidos y cocina hasta que se ablanden un poco.",
+      "Sazona con sal y pimienta negra al gusto. Decora con queso parmesano rallado.",
+      "Sirve esta rápida y sabrosa pasta al pesto con tomates cherry para una comida deliciosa."
+    ]
+  },
+  "47": {
+    "name": "Brochetas hawaianas de pollo",
+    "ingredients": [
+      "Pechugas de pollo, cortadas en trozos",
+      "Trozos de piña",
+      "Pimientos, en rodajas",
+      "Cebolla roja, cortada en gajos",
+      "Salsa de soja",
+      "Zumo de piña",
+      "Kétchup",
+      "Azúcar moreno",
+      "Ajo, picado",
+      "Pinchos de madera, remojados en agua"
+    ],
+    "instructions": [
+      "Precalienta la parrilla o la plancha.",
+      "En un bol, mezcla con unas varillas la salsa de soja, el zumo de piña, el kétchup, el azúcar moreno y el ajo picado para hacer la marinada.",
+      "Ensarta en los pinchos de madera remojados los trozos de pollo, los trozos de piña, las rodajas de pimiento y los gajos de cebolla roja.",
+      "Pincela las brochetas con la marinada y ásalas hasta que el pollo esté bien hecho.",
+      "Sirve estas brochetas hawaianas de pollo con arroz o como un sabroso aperitivo."
+    ]
+  },
+  "48": {
+    "name": "Rollitos de pepino y aguacate",
+    "ingredients": [
+      "Arroz para sushi, aliñado",
+      "Láminas de nori",
+      "Pepino, en juliana",
+      "Aguacate, en láminas",
+      "Salsa de soja para mojar",
+      "Jengibre encurtido y wasabi para servir"
+    ],
+    "instructions": [
+      "Coloca una lámina de nori sobre una esterilla de bambú para sushi.",
+      "Extiende el arroz para sushi aliñado de forma uniforme sobre el nori, dejando un pequeño borde en la parte superior.",
+      "Coloca el pepino en juliana y el aguacate en láminas a lo largo del borde inferior del arroz.",
+      "Enrolla el nori con firmeza desde abajo, usando la esterilla de bambú para dar forma al rollo.",
+      "Corta el rollo en porciones de un bocado. Sirve estos refrescantes rollitos de pepino y aguacate con salsa de soja, jengibre encurtido y wasabi."
+    ]
+  },
+  "49": {
+    "name": "Ensalada mediterránea de garbanzos",
+    "ingredients": [
+      "Garbanzos en conserva, escurridos y enjuagados",
+      "Tomates cherry, partidos por la mitad",
+      "Pepino, en dados",
+      "Cebolla roja, picada fina",
+      "Aceitunas kalamata, en rodajas",
+      "Queso feta, desmenuzado",
+      "Aceite de oliva",
+      "Zumo de limón",
+      "Orégano seco",
+      "Sal y pimienta al gusto"
+    ],
+    "instructions": [
+      "En un bol grande, mezcla los garbanzos, los tomates cherry, el pepino, la cebolla roja, las aceitunas y el queso feta.",
+      "En un bol pequeño, bate el aceite de oliva, el zumo de limón, el orégano seco, la sal y la pimienta para hacer el aliño.",
+      "Vierte el aliño sobre la ensalada y mezcla con suavidad.",
+      "Enfría antes de servir. Disfruta de esta rápida y refrescante ensalada mediterránea de garbanzos."
+    ]
+  },
+  "50": {
+    "name": "Batido de piña y coco",
+    "ingredients": [
+      "Trozos de piña, frescos o congelados",
+      "Leche de coco",
+      "Yogur griego",
+      "Plátano, pelado y en rodajas",
+      "Miel",
+      "Cubitos de hielo"
+    ],
+    "instructions": [
+      "En una batidora, mezcla los trozos de piña, la leche de coco, el yogur griego, el plátano y la miel.",
+      "Bate hasta obtener una textura suave y cremosa.",
+      "Añade los cubitos de hielo y vuelve a batir hasta que el batido esté frío.",
+      "Sirve en un vaso y disfruta del sabor tropical de este batido de piña y coco."
+    ]
+  }
+}

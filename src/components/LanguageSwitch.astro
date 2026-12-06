@@ -1,0 +1,33 @@
+---
+import { LOCALES, LOCALE_NAMES, type Locale } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+
+export interface Props {
+  /** The same page in each language (or that language's home when a page has no translation). */
+  alternates: Record<Locale, string>
+}
+
+const { alternates } = Astro.props
+const { locale, t } = useTranslations(Astro)
+---
+
+<nav aria-label={t("nav.language")} class="lang-switch">
+  <ul class="flex flex-wrap items-center gap-x-3">
+    {LOCALES.map((code) => (
+      <li>
+        <a
+          href={alternates[code]}
+          lang={code}
+          hreflang={code}
+          aria-current={code === locale ? "true" : undefined}
+          class:list={[
+            "inline-flex min-h-12 items-center text-small font-medium transition-colors hover:text-accent",
+            { "text-accent underline underline-offset-4": code === locale },
+          ]}
+        >
+          {LOCALE_NAMES[code]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

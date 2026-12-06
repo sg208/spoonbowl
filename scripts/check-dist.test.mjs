@@ -4,6 +4,13 @@ import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { afterAll, describe, expect, it } from "vitest"
+import {
+  FOOTER_AI_NOTES,
+  LOCALES,
+  prefixFor,
+  RECIPE_AI_NOTES,
+  REPO_LABELS,
+} from "./dist-locales.mjs"
 
 const script = join(dirname(fileURLToPath(import.meta.url)), "check-dist.mjs")
 const roots = []
@@ -11,30 +18,54 @@ const roots = []
 const write = (root, path, content) => {
   const file = join(root, path)
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, content)
+  writeFileSync(file, String(content))
 }
 
 const pwaHead =
   '<link rel="manifest" href="/manifest.webmanifest" /><script src="/registerSW.js"></script>'
 
-const repoIcon =
-  '<a href="https://github.com/sg208/spoonbowl" aria-label="Source code on GitHub (opens in a new tab)" target="_blank"><svg aria-hidden="true"></svg></a>'
+const repoIcon = (locale = "en") =>
+  `<a href="https://github.com/sg208/spoonbowl" aria-label="${REPO_LABELS[locale]}" target="_blank"><svg aria-hidden="true"></svg></a>`
 
-const footer = (hrefs, repo) =>
-  `<footer>${hrefs.map((href) => `<a href="${href}">x</a>`).join("")}${repo}</footer>`
+const footer = (hrefs, repo, locale) =>
+  `<footer>${hrefs.map((href) => `<a href="${href}">x</a>`).join("")}<p>${FOOTER_AI_NOTES[locale]}</p>${repo}</footer>`
 
 const footerHrefs = ["/accessibility/", "/privacy/", "/terms/", "/disclaimer/"]
 
+// A translated page names its language and points at its twins; the same-path twin is enough here.
+const alternateLinks = (twinPath) =>
+  [...LOCALES, "x-default"]
+    .map((code) => {
+      const locale = code === "x-default" ? "en" : code
+      return `<link rel="alternate" hreflang="${code}" href="https://spoonbowl.engg.app/${prefixFor(locale)}${twinPath}" />`
+    })
+    .join("")
+
+const switcher = `<nav class="lang-switch">${LOCALES.map((code) => `<a href="/" lang="${code}" hreflang="${code}">${code}</a>`).join("")}</nav>`
+
 const page = (
   title,
-  { skip = true, h1 = 1, main = 1, pwa = true, links = footerHrefs, repo = repoIcon } = {}
+  {
+    skip = true,
+    h1 = 1,
+    main = 1,
+    pwa = true,
+    links = footerHrefs,
+    repo,
+    locale = "en",
+    twin,
+    recipeNote = false,
+    lang = locale,
+  } = {}
 ) =>
-  `<!doctype html><html><head><title>${title}</title>${pwa ? pwaHead : ""}</head><body>` +
+  `<!doctype html><html lang="${lang}"><head><title>${title}</title>${pwa ? pwaHead : ""}${twin === undefined ? "" : alternateLinks(twin)}</head><body>` +
   (skip ? '<a href="#main">Skip</a>' : '<a href="/x">x</a>') +
+  (twin === undefined ? "" : switcher) +
   '<main id="main">'.repeat(main) +
   "<h1>H</h1>".repeat(h1) +
+  (recipeNote ? `<p>${RECIPE_AI_NOTES[locale]}</p>` : "") +
   "</main>".repeat(main) +
-  footer(links, repo) +
+  footer(links, repo ?? repoIcon(locale), locale) +
   "</body></html>"
 
 const swRedirect = "{denylist:[]};Response.redirect(url,301);"
@@ -43,37 +74,69 @@ const sw = (recipeCount, { redirect = true } = {}) =>
   "self.skipWaiting();clientsClaim();/^https:\\/\\/cdn\\.dummyjson\\.com/;" +
   (redirect ? swRedirect : "") +
   "[" +
-  Array.from({ length: recipeCount }, (_, i) => `{url:"recipe/${i + 1}/s/index.html"}`).join(",") +
-  ',{url:"search-index.json"}]'
+  LOCALES.flatMap((locale) =>
+    Array.from(
+      { length: recipeCount },
+      (_, i) => `{url:"${prefixFor(locale)}recipe/${i + 1}/s/index.html"}`
+    )
+  ).join(",") +
+  LOCALES.map((locale) => `,{url:"${prefixFor(locale)}search-index.json"}`).join("") +
+  "]"
 
-const makeDist = () => {
-  const root = mkdtempSync(join(tmpdir(), "check-dist-"))
-  roots.push(root)
+const ENGLISH_PAGES = ["about", "privacy", "terms", "disclaimer", "accessibility"]
+
+const writeLocale = (root, locale) => {
+  const prefix = prefixFor(locale)
+  const options = (twin) => ({ locale, twin })
   const index = Array.from({ length: 50 }, (_, i) => ({
     id: i + 1,
     slug: "s",
-    cuisine: "Italian",
+    path: `/${prefix}recipe/${i + 1}/s/`,
+    // Translated names, as the real index has: only English slugs are checked against them.
+    cuisine: locale === "en" ? "Italian" : "Italiana",
     tags: ["Pasta"],
     mealType: ["Dinner"],
     difficulty: "Easy",
   }))
-  write(root, "search-index.json", JSON.stringify(index))
+  write(root, `${prefix}search-index.json`, JSON.stringify(index))
   index.forEach((entry) =>
-    write(root, `recipe/${entry.id}/s/index.html`, page(`Recipe ${entry.id} | Spoonbowl`))
+    write(root, `${prefix}recipe/${entry.id}/s/index.html`, {
+      toString: () =>
+        page(`Recipe ${entry.id} ${locale} | Spoonbowl`, {
+          ...options(`recipe/${entry.id}/s/`),
+          recipeNote: true,
+        }),
+    })
   )
-  write(root, "index.html", page("Home | Spoonbowl"))
-  ;["about", "privacy", "terms", "disclaimer", "accessibility"].forEach((name) =>
-    write(root, `${name}/index.html`, page(`${name} | Spoonbowl`))
+  write(root, `${prefix}index.html`, page(`Home ${locale} | Spoonbowl`, options("")))
+  ;["cuisines", "meal-types", "tags", "difficulties"].forEach((name) =>
+    write(
+      root,
+      `${prefix}recipes/${name}/index.html`,
+      page(`${name} ${locale} | Spoonbowl`, options(`recipes/${name}/`))
+    )
   )
+  ;[
+    ["cuisine", "italian"],
+    ["meal-type", "dinner"],
+    ["tag", "pasta"],
+    ["difficulty", "easy"],
+  ].forEach(([dir, slug]) =>
+    write(
+      root,
+      `${prefix}recipes/${dir}/${slug}/index.html`,
+      page(`${dir} ${slug} ${locale} | Spoonbowl`, options(`recipes/${dir}/${slug}/`))
+    )
+  )
+}
+
+const makeDist = () => {
+  const root = mkdtempSync(join(tmpdir(), "check-dist-"))
+  roots.push(root)
+  LOCALES.forEach((locale) => writeLocale(root, locale))
+  ENGLISH_PAGES.forEach((name) => write(root, `${name}/index.html`, page(`${name} | Spoonbowl`)))
   write(root, "404.html", page("Not found | Spoonbowl"))
   write(root, "gdpr/index.html", '<meta http-equiv="refresh" content="0;url=/privacy/">')
-  ;["cuisines", "meal-types", "tags", "difficulties"].forEach((name) =>
-    write(root, `recipes/${name}/index.html`, page(`${name} | Spoonbowl`))
-  )
-  write(root, "recipes/cuisine/italian/index.html", page("Italian | Spoonbowl"))
-  write(root, "recipes/meal-type/dinner/index.html", page("Dinner | Spoonbowl"))
-  write(root, "recipes/tag/pasta/index.html", page("Pasta | Spoonbowl"))
-  write(root, "recipes/difficulty/easy/index.html", page("Easy | Spoonbowl"))
   write(
     root,
     "manifest.webmanifest",
@@ -121,7 +184,7 @@ describe("check-dist", () => {
       root,
       "privacy/index.html",
       page("privacy | Spoonbowl", {
-        repo: `<a href="https://github.com/sg208/spoonbowl">Source on GitHub</a>${repoIcon}`,
+        repo: `<a href="https://github.com/sg208/spoonbowl">Source on GitHub</a>${repoIcon()}`,
       })
     )
     write(
@@ -135,7 +198,7 @@ describe("check-dist", () => {
       root,
       "accessibility/index.html",
       page("accessibility | Spoonbowl", {
-        repo: repoIcon.replace("sg208/spoonbowl", "sg208/other"),
+        repo: repoIcon().replace("sg208/spoonbowl", "sg208/other"),
       })
     )
     const result = run(root)
@@ -154,6 +217,55 @@ describe("check-dist", () => {
       "privacy page: expected exactly 1 GitHub link outside <main>, found 2",
       "disclaimer page: footer GitHub link needs aria-label",
       "accessibility page: footer missing link to https://github.com/sg208/spoonbowl",
+    ].forEach((fragment) => expect(result.stderr).toContain(fragment))
+  })
+
+  it("exits 1 and names each language problem", () => {
+    const root = makeDist()
+    rmSync(join(root, "nl/recipe/9"), { recursive: true })
+    rmSync(join(root, "es/recipes/tag/pasta"), { recursive: true })
+    write(root, "nl/recipes/tag/extra/index.html", page("extra | Spoonbowl", { locale: "nl" }))
+    write(
+      root,
+      "es/index.html",
+      page("Home es | Spoonbowl", { locale: "es", lang: "en", twin: "" })
+    )
+    write(root, "nl/index.html", page("Home nl | Spoonbowl", { locale: "nl" }))
+    write(
+      root,
+      "es/recipes/cuisines/index.html",
+      page("cuisines es | Spoonbowl", {
+        locale: "es",
+        twin: "recipes/cuisines/",
+        repo: repoIcon("en"),
+      })
+    )
+    write(
+      root,
+      "es/recipe/1/s/index.html",
+      page("Recipe 1 es | Spoonbowl", { locale: "es", twin: "recipe/1/s/", recipeNote: false })
+    )
+    write(
+      root,
+      "recipes/cuisines/index.html",
+      page("cuisines | Spoonbowl", { locale: "en", twin: "recipes/cuisines/nowhere/" })
+    )
+    write(root, "privacy/index.html", page("privacy | Spoonbowl", { twin: "privacy/" }))
+    write(root, "sw.js", sw(50).replace(/\{url:"nl\/search-index\.json"\},?/, ""))
+    const result = run(root)
+    expect(result.status).toBe(1)
+    ;[
+      "nl: recipe pages 49 != search-index entries 50",
+      "es: missing es/recipes/tag/pasta/ that English has",
+      "nl: nl/recipes/tag/ has pages English lacks",
+      '<html lang> is "en", expected "es"',
+      "nl home: missing hreflang",
+      "nl home: language switch missing the nl link",
+      'es listing page: footer GitHub link needs aria-label="Código fuente en GitHub',
+      "es recipe page: recipe page missing the AI translation note",
+      "hreflang target https://spoonbowl.engg.app/recipes/cuisines/nowhere/ is not in dist",
+      "privacy page: English-only page must not declare hreflang",
+      "sw.js does not precache nl/search-index.json",
     ].forEach((fragment) => expect(result.stderr).toContain(fragment))
   })
 })

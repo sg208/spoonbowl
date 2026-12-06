@@ -1,5 +1,7 @@
 ---
 import type { CatalogGroup } from "@/lib/catalog"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
 import RecipeGrid from "@/components/RecipeGrid.astro"
 
 export interface Props {
@@ -7,13 +9,14 @@ export interface Props {
 }
 
 const { groups } = Astro.props
+const { locale, t } = useTranslations(Astro)
 ---
 
 <section class="wrap menu" aria-labelledby="menu-heading">
   <h2 id="menu-heading" class="section-title" data-reveal>
-    The menu
+    {t("menu.heading")}
   </h2>
-  <nav aria-label="Menu categories" class="menu__jump">
+  <nav aria-label={t("menu.jump")} class="menu__jump">
     {groups.map((group) => (
       <a href={`#menu-${group.slug}`}>{group.name}</a>
     ))}
@@ -22,11 +25,20 @@ const { groups } = Astro.props
     <section class="menu__group" aria-labelledby={`menu-${group.slug}`}>
       <div class="menu__head" data-reveal>
         <h3 id={`menu-${group.slug}`}>{group.name}</h3>
-        <a href={`/recipes/meal-type/${group.slug}/`} class="text-link text-small">
-          All {group.recipes.length} {group.name.toLowerCase()} recipes
+        <a
+          href={localizePath(`/recipes/meal-type/${group.slug}/`, locale)}
+          class="text-link text-small"
+        >
+          {t("menu.all", {
+            count: group.recipes.length,
+            name: group.name.toLocaleLowerCase(locale),
+          })}
         </a>
       </div>
-      <RecipeGrid recipes={group.recipes.slice(0, 6)} label={`${group.name} recipes`} />
+      <RecipeGrid
+        recipes={group.recipes.slice(0, 6)}
+        label={t("menu.group", { name: group.name })}
+      />
     </section>
   ))}
 </section>

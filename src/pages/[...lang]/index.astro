@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import HomeHero from "@/components/HomeHero.astro"
+import Showcase from "@/components/Showcase.astro"
+import MenuList from "@/components/MenuList.astro"
+import Features from "@/components/Features.astro"
+import HowItWorks from "@/components/HowItWorks.astro"
+import HomeCta from "@/components/HomeCta.astro"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { getCatalog } from "@/lib/catalog"
+import { localePaths } from "@/lib/localePaths"
+import { formatPageTitle } from "@/lib/seo"
+
+export const getStaticPaths = () => localePaths(() => [{ params: {} }])
+
+const { locale, t } = useTranslations(Astro)
+const { featured, mealTypes, recipes } = await getCatalog(locale)
+const showcaseCuisines = ["Italian", "Japanese", "Mexican", "Thai", "Moroccan"]
+const dishes = showcaseCuisines.flatMap((cuisine) => {
+  const dish = recipes.find((recipe) => recipe.cuisineKey === cuisine && recipe.id !== featured.id)
+  return dish ? [dish] : []
+})
+if (dishes.length !== showcaseCuisines.length) {
+  throw new Error(`Showcase is missing a dish for one of: ${showcaseCuisines.join(", ")}`)
+}
+const menuGroups = [...mealTypes]
+  .sort((left, right) => right.recipes.length - left.recipes.length)
+  .slice(0, 4)
+const walkthrough = recipes[5] ?? featured
+const closing = recipes[15] ?? featured
+const browse = [
+  { to: "/recipes/cuisines/", label: t("browse.cuisine") },
+  { to: "/recipes/meal-types/", label: t("browse.mealType") },
+  { to: "/recipes/difficulties/", label: t("browse.difficulty") },
+  { to: "/recipes/tags/", label: t("browse.category") },
+]
+---
+
+<BaseLayout
+  title={formatPageTitle(t("home.title"))}
+  description={t("home.description")}
+  path={localizePath("/", locale)}
+>
+  <HomeHero count={recipes.length} recipe={featured} />
+  <Showcase dishes={dishes} />
+  <MenuList groups={menuGroups} />
+  <Features recipe={recipes[20] ?? featured} />
+  <HowItWorks recipe={walkthrough} />
+  <section class="wrap browse" aria-labelledby="browse-heading">
+    <h2 id="browse-heading" class="section-title" data-reveal>
+      {t("browse.heading")}
+    </h2>
+    <p class="browse__links">
+      {browse.map((link) => (
+        <a class="text-link text-lead" href={localizePath(link.to, locale)}>
+          {link.label}
+        </a>
+      ))}
+    </p>
+  </section>
+  <HomeCta recipe={closing} />
+</BaseLayout>
+
+<style>
+  .browse {
+    padding-top: 6rem;
+  }
+  .browse__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import IndexList from "@/components/IndexList.astro"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { getCatalog } from "@/lib/catalog"
+import { toIndexItems } from "@/lib/listing"
+import { localePaths } from "@/lib/localePaths"
+import { formatPageTitle } from "@/lib/seo"
+
+export const getStaticPaths = () => localePaths(() => [{ params: {} }])
+
+const { locale, t } = useTranslations(Astro)
+const { tags } = await getCatalog(locale)
+// "Árabe" files under A, so accents are folded away before taking the first letter.
+const getLetter = (name: string): string =>
+  name.normalize("NFD").replace(/[̀-ͯ]/g, "")[0]?.toLocaleUpperCase(locale) ?? "#"
+const tagItems = toIndexItems(tags, "/recipes/tag/", locale)
+const lettersWithTags = [...new Set(tagItems.map((item) => getLetter(item.name)))].sort((a, b) =>
+  a.localeCompare(b, locale)
+)
+const itemsByLetter = lettersWithTags.map((letter) => ({
+  letter,
+  items: tagItems.filter((item) => getLetter(item.name) === letter),
+}))
+---
+
+<BaseLayout
+  title={formatPageTitle(t("index.tags.title"))}
+  description={t("index.tags.description")}
+  path={localizePath("/recipes/tags/", locale)}
+>
+  <div class="wrap pb-8">
+    <PageHeader
+      images={tags.map((tag) => tag.recipes[0]?.image ?? "")}
+      title={t("index.tags.title")}
+      intro={t("index.tags.intro")}
+      count={t("index.tags.count", { count: tags.length })}
+    />
+    {itemsByLetter.map(({ letter, items }) => (
+      <section class="mt-10" aria-labelledby={`letter-${letter}`}>
+        <h2 id={`letter-${letter}`} class="section-title mt-6">
+          {letter}
+        </h2>
+        <IndexList items={items} label={t("index.tags.startingWith", { letter })} />
+      </section>
+    ))}
+  </div>
+</BaseLayout>
