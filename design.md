@@ -12,7 +12,7 @@
 
 1. Build → `getCatalog()` (`src/lib/catalog.ts`, memoised) → `fetchAllRecipes()` (`src/lib/api.ts`, one `limit=0` fetch, Zod parse)
 2. Catalogue → derived cuisines / tags / meal types / difficulties + slugs (`src/lib/utils/slug.ts`)
-3. Pages render static HTML; `src/pages/search-index.json.ts` emits the slim search index
+3. Pages render static HTML per language (`localePaths`); `src/pages/search-index.json.ts` emits the slim search index
 4. Runtime: browser loads HTML + `/search-index.json`; images from `cdn.dummyjson.com`
 5. Service worker precaches every HTML page + search index; images CacheFirst at runtime
 
@@ -23,6 +23,7 @@
 - **Plain `<img>` to cdn.dummyjson.com**: `astro:assets` remote optimisation would add ~50 files per deploy for little offline gain
 - **Hosting = Cloudflare Worker static assets** at https://spoonbowl.engg.app: `wrangler.jsonc` (assets dir `dist`, custom-domain route, `workers_dev: false`) · `pnpm run deploy` = `pnpm check && pnpm build && pnpm check:dist && wrangler deploy` (`package.json:21`). WHY: one host for a static `dist/`; Vercel, Netlify, Railway, Cloudflare Pages, Bunny, `engg.me` retired <!-- enggflo -->
 - **Policy pages + repo link**: `src/pages/{accessibility,privacy,terms}.astro` state facts that match the code; footer links them plus one small GitHub icon link to the repo (`src/components/Footer.astro`). WHY: public repo; `pnpm check:dist` asserts the footer links and exactly one GitHub link in site chrome (`scripts/check-dist.mjs`) <!-- enggflo -->
+- **Three languages, one catalogue**: English at `/`, Spanish `/es/`, Dutch `/nl/` via Astro i18n (`prefixDefaultLocale: false`) and one `[...lang]` route tree. Recipe text comes from DummyJSON in English; Spanish and Dutch are AI translations stored by recipe id (`src/i18n/recipes.*.json`) and merged at build, so cook mode, search and the offline precache work the same in each. Listing slugs stay English (one URL shape), recipe slugs follow the translated name. Legal pages and About stay English only. WHY: reeeecipe translated only its UI over the same 50 recipes; translating the recipes themselves is what makes cook mode useful in another language. Translations are labelled on the site, never silently passed off as source data. `src/i18n/`
 - **Vanilla TS over islands**: cook mode + search are ~100–150 lines each; a framework runtime is not worth it
 - **Directory URLs + identity `manifestTransforms`**: keeps `/x/` URLs from the SPA and makes `/x/` hit the precache. `astro.config.mjs`
 - **`@vite-pwa/astro` held at 1.2 on Astro 7**: 1.2 peers Astro ≤5 (overridden in `package.json` `pnpm.peerDependencyRules`); 2.0 emits a `sw.js` with unresolved `@vite-pwa/workbox-swkit` imports

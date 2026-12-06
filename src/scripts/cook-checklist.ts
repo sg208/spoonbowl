@@ -1,3 +1,4 @@
+import { documentLocale } from "@/i18n/ui"
 import { describeChecked, parseChecked } from "@/lib/cook/checklist"
 
 const storageKey = (recipeId: string): string => `spoonbowl-checked-${recipeId}`
@@ -25,11 +26,12 @@ export const initChecklist = (root: HTMLElement): void => {
   const progress = root.querySelector<HTMLElement>("[data-check-progress]")
   const clear = root.querySelector<HTMLButtonElement>("[data-check-clear]")
   if (!progress || !clear || boxes.length === 0) return
+  const locale = documentLocale()
   const key = storageKey(root.dataset.recipeId ?? "unknown")
 
   const render = (): void => {
     const checked = boxes.flatMap((box, index) => (box.checked ? [index] : []))
-    progress.textContent = describeChecked(checked.length, boxes.length)
+    progress.textContent = describeChecked(checked.length, boxes.length, locale)
     clear.hidden = checked.length === 0
     writeStored(key, checked)
   }

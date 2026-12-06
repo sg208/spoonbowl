@@ -47,3 +47,23 @@ describe("filterRecipes", () => {
     expect(filterRecipes(index, "zzz")).toEqual([])
   })
 })
+
+describe("filterRecipes accents", () => {
+  const entry = (name: string): SearchEntry => ({
+    id: 1,
+    name,
+    slug: "x",
+    path: "/x/",
+    cuisine: "Italiana",
+    tags: [],
+    mealType: [],
+    difficulty: "Fácil",
+    image: "",
+    totalMinutes: 35,
+  })
+
+  it("finds an accented name from an unaccented query and back", () => {
+    expect(filterRecipes([entry("Pizza Margarita clásica")], "clasica")).toHaveLength(1)
+    expect(filterRecipes([entry("Pizza clasica")], "CLÁSICA")).toHaveLength(1)
+  })
+})

@@ -1,3 +1,6 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/config"
+import { t } from "@/i18n/ui"
+
 // Stored ticks are untrusted (another tab, an old version): keep only non-negative integers.
 export const parseChecked = (raw: string | null): number[] => {
   if (!raw) return []
@@ -10,5 +13,11 @@ export const parseChecked = (raw: string | null): number[] => {
   }
 }
 
-export const describeChecked = (checkedCount: number, total: number): string =>
-  checkedCount >= total && total > 0 ? "All gathered" : `${checkedCount} of ${total} gathered`
+export const describeChecked = (
+  checkedCount: number,
+  total: number,
+  locale: Locale = DEFAULT_LOCALE
+): string =>
+  checkedCount >= total && total > 0
+    ? t(locale, "cook.allGathered")
+    : t(locale, "cook.gathered", { checked: checkedCount, total })

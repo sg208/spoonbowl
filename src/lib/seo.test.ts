@@ -11,3 +11,14 @@ describe("seo helpers", () => {
     expect(toAbsoluteUrl("/recipes/tags/")).toBe("https://spoonbowl.engg.app/recipes/tags/")
   })
 })
+
+describe("localized recipe titles", () => {
+  it("writes the recipe title in the reader's language and keeps the site suffix", () => {
+    expect(formatRecipeTitle("Pizza Margarita clásica", "es")).toBe(
+      "Pizza Margarita clásica, receta | Spoonbowl"
+    )
+    expect(formatRecipeTitle("Klassieke pizza margherita", "nl")).toBe(
+      "Klassieke pizza margherita, recept | Spoonbowl"
+    )
+  })
+})

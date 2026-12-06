@@ -1,8 +1,10 @@
 ---
+import { useTranslations } from "@/i18n/astro"
+const { t } = useTranslations(Astro)
 ---
 
 <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true">
-  Dark mode
+  {t("theme.dark")}
 </button>
 
 <style>

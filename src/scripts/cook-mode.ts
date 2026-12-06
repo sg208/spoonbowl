@@ -1,8 +1,7 @@
+import { documentLocale, t } from "@/i18n/ui"
 import { describePosition } from "@/lib/cook/pager"
 import { clampServings, MAX_SERVINGS, MIN_SERVINGS, scaleIngredient } from "@/lib/cook/scale"
 import { createWakeLock } from "@/lib/cook/wakeLock"
-
-const MISE_TEXT = "Gather everything and tick off your ingredients."
 
 const createBrowserWakeLock = () =>
   createWakeLock({
@@ -56,6 +55,7 @@ export const initCookMode = (root: HTMLElement): void => {
   const steps = [...root.querySelectorAll<HTMLElement>("[data-steps] > li")].map(
     (item) => item.textContent ?? ""
   )
+  const locale = documentLocale()
   const wakeLock = createBrowserWakeLock()
   const state = { servings: baseServings, position: 0, isWakeOn: false }
 
@@ -79,13 +79,14 @@ export const initCookMode = (root: HTMLElement): void => {
   const changeServings = (delta: number): void => {
     state.servings = clampServings(state.servings + delta)
     renderServings()
-    servingsStatus.textContent = `Serves ${state.servings}`
+    servingsStatus.textContent = t(locale, "cook.serves", { count: state.servings })
   }
 
   const renderPager = (): void => {
-    const view = describePosition(state.position, steps.length)
+    const view = describePosition(state.position, steps.length, locale)
     counter.textContent = view.counter
-    text.textContent = state.position === 0 ? MISE_TEXT : (steps[state.position - 1] ?? "")
+    text.textContent =
+      state.position === 0 ? t(locale, "cook.gatherPrompt") : (steps[state.position - 1] ?? "")
     segments.forEach((segment, index) =>
       segment.classList.toggle("is-done", index <= state.position)
     )

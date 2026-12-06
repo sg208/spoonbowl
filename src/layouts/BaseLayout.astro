@@ -5,31 +5,66 @@ import "@fontsource/jost/700.css"
 import "@/styles/global.css"
 import Navbar from "@/components/Navbar.astro"
 import Footer from "@/components/Footer.astro"
+import {
+  alternatePaths,
+  DEFAULT_LOCALE,
+  isEnglishOnly,
+  LOCALES,
+  localizePath,
+  type Locale,
+} from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
 import { toAbsoluteUrl } from "@/lib/seo"
 
 export interface Props {
   /** Full document title, already wrapped with formatPageTitle/formatRecipeTitle. */
   title: string
   description: string
-  /** Canonical path with trailing slash, e.g. "/recipes/tags/". */
+  /** Canonical path with trailing slash, in the page's own language, e.g. "/es/recipes/tags/". */
   path: string
   image?: string
   ogType?: "website" | "article"
+  /**
+   * The same page in each language, when the URLs are not just the path with a prefix (recipes
+   * carry a translated slug). English-only pages (`isEnglishOnly`) get no hreflang, and their
+   * language links go to each language's home page.
+   */
+  alternates?: Record<Locale, string>
 }
 
-const { title, description, path, image, ogType = "website" } = Astro.props
+const { title, description, path, image, ogType = "website", alternates } = Astro.props
+const { locale, t } = useTranslations(Astro)
+const OG_LOCALES: Record<Locale, string> = { en: "en_US", es: "es_ES", nl: "nl_NL" }
 const canonicalUrl = toAbsoluteUrl(path)
+const pageAlternates = isEnglishOnly(path) ? undefined : (alternates ?? alternatePaths(path))
+const switchLinks: Record<Locale, string> =
+  pageAlternates ??
+  (Object.fromEntries(LOCALES.map((code) => [code, localizePath("/", code)])) as Record<
+    Locale,
+    string
+  >)
 const imageUrl = image ?? toAbsoluteUrl("/icons/icon-512x512.png")
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {pageAlternates &&
+      LOCALES.map((code) => (
+        <link rel="alternate" hreflang={code} href={toAbsoluteUrl(pageAlternates[code])} />
+      ))}
+    {pageAlternates && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={toAbsoluteUrl(pageAlternates[DEFAULT_LOCALE])}
+      />
+    )}
     <meta name="theme-color" content="#16110e" />
     <script is:inline>
       document.documentElement.classList.add("js")
@@ -56,6 +91,7 @@ const imageUrl = image ?? toAbsoluteUrl("/icons/icon-512x512.png")
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={OG_LOCALES[locale]} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -65,9 +101,9 @@ const imageUrl = image ?? toAbsoluteUrl("/icons/icon-512x512.png")
   </head>
   <body class="flex min-h-svh flex-col">
     <a href="#main" class="skip-link">
-      Skip to main content
+      {t("skip.main")}
     </a>
-    <Navbar />
+    <Navbar alternates={switchLinks} />
     <main id="main" tabindex="-1" class="flex-1">
       <slot />
     </main>

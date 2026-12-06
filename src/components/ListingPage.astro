@@ -3,7 +3,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
 import ListingHeader from "@/components/ListingHeader.astro"
 import RecipeGrid from "@/components/RecipeGrid.astro"
 import IndexList from "@/components/IndexList.astro"
-import type { Recipe } from "@/lib/api"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { formatPageTitle } from "@/lib/seo"
 
 export interface Props {
@@ -11,7 +12,7 @@ export interface Props {
   heading: string
   description: string
   path: string
-  recipes: Recipe[]
+  recipes: LocalizedRecipe[]
   parentLabel: string
   parentHref: string
   /** Sibling groups shown under "Other ...". */
@@ -21,6 +22,7 @@ export interface Props {
 
 const { heading, description, path, recipes, parentLabel, parentHref, siblings, siblingsLabel } =
   Astro.props
+const { locale, t } = useTranslations(Astro)
 ---
 
 <BaseLayout title={formatPageTitle(heading)} description={description} path={path}>
@@ -33,7 +35,7 @@ const { heading, description, path, recipes, parentLabel, parentHref, siblings, 
       count={recipes.length}
       images={recipes.map((recipe) => recipe.image)}
     />
-    <h2 class="sr-only">Recipes</h2>
+    <h2 class="sr-only">{t("listing.recipes")}</h2>
     <RecipeGrid recipes={recipes} label={heading} />
     {siblings.length > 0 && (
       <section class="mt-24" aria-labelledby="siblings-heading">
@@ -44,7 +46,7 @@ const { heading, description, path, recipes, parentLabel, parentHref, siblings, 
       </section>
     )}
     <a href={parentHref} class="text-link mt-10">
-      All {parentLabel.toLowerCase()}
+      {t("listing.allIn", { parent: parentLabel.toLocaleLowerCase(locale) })}
     </a>
   </div>
 </BaseLayout>

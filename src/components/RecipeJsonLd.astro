@@ -1,9 +1,10 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { t } from "@/i18n/ui"
+import type { LocalizedRecipe } from "@/lib/localize"
 import { totalMinutes } from "@/lib/utils/time"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
   description: string
 }
 
@@ -12,13 +13,14 @@ const totalTime = totalMinutes(recipe)
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Recipe",
+  inLanguage: recipe.locale,
   name: recipe.name,
   image: [recipe.image],
   description,
   prepTime: `PT${recipe.prepTimeMinutes}M`,
   cookTime: `PT${recipe.cookTimeMinutes}M`,
   totalTime: `PT${totalTime}M`,
-  recipeYield: `${recipe.servings} servings`,
+  recipeYield: t(recipe.locale, "recipe.yield", { servings: recipe.servings }),
   recipeCuisine: recipe.cuisine,
   recipeCategory: recipe.mealType.join(", "),
   keywords: recipe.tags.join(", "),
@@ -26,7 +28,7 @@ const jsonLd = {
   recipeInstructions: recipe.instructions.map((step, index) => ({
     "@type": "HowToStep",
     position: index + 1,
-    name: `Step ${index + 1}`,
+    name: t(recipe.locale, "recipe.step", { number: index + 1 }),
     text: step,
   })),
   aggregateRating: {
@@ -36,7 +38,7 @@ const jsonLd = {
   },
   nutrition: {
     "@type": "NutritionInformation",
-    calories: `${recipe.caloriesPerServing} calories`,
+    calories: t(recipe.locale, "recipe.calorieLine", { calories: recipe.caloriesPerServing }),
   },
 }
 // Escape "<" so recipe text can never close the script element.

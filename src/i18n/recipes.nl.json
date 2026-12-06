@@ -1,0 +1,1037 @@
+{
+  "1": {
+    "name": "Klassieke pizza margherita",
+    "ingredients": [
+      "Pizzadeeg",
+      "Tomatensaus",
+      "Verse mozzarella",
+      "Verse basilicumblaadjes",
+      "Olijfolie",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 475°F (245°C).",
+      "Rol het pizzadeeg uit en verdeel de tomatensaus gelijkmatig.",
+      "Beleg met plakjes verse mozzarella en verse basilicumblaadjes.",
+      "Besprenkel met olijfolie en breng op smaak met zout en peper.",
+      "Bak in de voorverwarmde oven 12-15 minuten, tot de korst goudbruin is.",
+      "Snijd in stukken en serveer warm."
+    ]
+  },
+  "2": {
+    "name": "Vegetarische roerbak",
+    "ingredients": [
+      "Tofu, in blokjes",
+      "Broccoliroosjes",
+      "Wortelen, in plakjes",
+      "Paprika, in reepjes",
+      "Sojasaus",
+      "Gember, fijngehakt",
+      "Knoflook, fijngehakt",
+      "Sesamolie",
+      "Gekookte rijst om bij te serveren"
+    ],
+    "instructions": [
+      "Verhit de sesamolie in een wok op middelhoog vuur.",
+      "Voeg de gehakte gember en knoflook toe en bak tot het geurt.",
+      "Voeg de tofu toe en roerbak tot hij goudbruin is.",
+      "Voeg de broccoli, wortelen en paprika toe. Bak tot de groenten beetgaar zijn.",
+      "Giet de sojasaus over de roerbak en schep alles goed om.",
+      "Serveer op gekookte rijst."
+    ]
+  },
+  "3": {
+    "name": "Chocoladekoekjes",
+    "ingredients": [
+      "Tarwebloem",
+      "Boter, zacht",
+      "Bruine suiker",
+      "Witte suiker",
+      "Eieren",
+      "Vanille-extract",
+      "Zuiveringszout",
+      "Zout",
+      "Chocoladestukjes"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 350°F (175°C).",
+      "Klop in een kom de zachte boter met de bruine en de witte suiker romig.",
+      "Klop de eieren er een voor een door en roer dan het vanille-extract erdoor.",
+      "Meng de bloem, het zuiveringszout en het zout. Voeg dit beetje bij beetje toe aan het natte mengsel.",
+      "Spatel de chocoladestukjes erdoor.",
+      "Schep bolletjes deeg van een bolle eetlepel op ongevette bakplaten.",
+      "Bak 10-12 minuten, tot de randen goudbruin zijn.",
+      "Laat de koekjes een paar minuten op de bakplaat afkoelen en leg ze dan op een rooster."
+    ]
+  },
+  "4": {
+    "name": "Pasta Alfredo met kip",
+    "ingredients": [
+      "Fettuccine",
+      "Kipfilet, in reepjes",
+      "Slagroom",
+      "Parmezaanse kaas, geraspt",
+      "Knoflook, fijngehakt",
+      "Boter",
+      "Zout en peper naar smaak",
+      "Verse peterselie om te garneren"
+    ],
+    "instructions": [
+      "Kook de fettuccine volgens de aanwijzingen op de verpakking.",
+      "Bak de kipreepjes in een pan gaar in de boter.",
+      "Voeg de fijngehakte knoflook toe en bak tot het geurt.",
+      "Giet de slagroom erbij en voeg de geraspte Parmezaanse kaas toe. Roer tot de kaas gesmolten is.",
+      "Breng op smaak met zout en peper.",
+      "Meng de Alfredosaus met de gekookte pasta.",
+      "Garneer met verse peterselie voor het serveren."
+    ]
+  },
+  "5": {
+    "name": "Kip met mangosalsa",
+    "ingredients": [
+      "Kippendijen",
+      "Mango, in blokjes",
+      "Rode ui, fijngesneden",
+      "Koriander, gehakt",
+      "Limoensap",
+      "Jalapeño, fijngehakt",
+      "Zout en peper naar smaak",
+      "Gekookte rijst om bij te serveren"
+    ],
+    "instructions": [
+      "Breng de kippendijen op smaak met zout en peper.",
+      "Grill of bak de kip gaar in de oven.",
+      "Meng in een kom de mango, de gesneden rode ui, de koriander, de gehakte jalapeño en het limoensap.",
+      "Snijd de gare kip in blokjes en meng die door de mangosalsa.",
+      "Serveer op gekookte rijst."
+    ]
+  },
+  "6": {
+    "name": "Quinoasalade met avocado",
+    "ingredients": [
+      "Quinoa, gekookt",
+      "Avocado, in blokjes",
+      "Cherrytomaatjes, gehalveerd",
+      "Komkommer, in blokjes",
+      "Rode paprika, in blokjes",
+      "Fetakaas, verkruimeld",
+      "Citroendressing",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Meng in een grote kom de gekookte quinoa, de avocado, de gehalveerde cherrytomaatjes, de komkommer, de rode paprika en de verkruimelde fetakaas.",
+      "Besprenkel met de citroendressing en schep alles om.",
+      "Breng op smaak met zout en peper.",
+      "Laat afkoelen in de koelkast voor het serveren."
+    ]
+  },
+  "7": {
+    "name": "Bruschetta met tomaat en basilicum",
+    "ingredients": [
+      "Stokbrood, in plakjes",
+      "Tomaten, in blokjes",
+      "Verse basilicum, gehakt",
+      "Teentjes knoflook, fijngehakt",
+      "Balsamicostroop",
+      "Olijfolie",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 375°F (190°C).",
+      "Leg de plakjes stokbrood op een bakplaat en rooster ze in de oven goudbruin.",
+      "Meng in een kom de tomaten, de gehakte verse basilicum, de knoflook en een scheutje olijfolie.",
+      "Breng op smaak met zout en peper.",
+      "Verdeel het tomaat-basilicummengsel over de geroosterde plakjes stokbrood.",
+      "Besprenkel met balsamicostroop voor het serveren."
+    ]
+  },
+  "8": {
+    "name": "Roerbak van rundvlees met broccoli",
+    "ingredients": [
+      "Ossenhaas, in dunne plakjes",
+      "Broccoliroosjes",
+      "Sojasaus",
+      "Oestersaus",
+      "Sesamolie",
+      "Knoflook, fijngehakt",
+      "Gember, fijngehakt",
+      "Maïszetmeel",
+      "Gekookte witte rijst om bij te serveren"
+    ],
+    "instructions": [
+      "Meng in een kom de sojasaus, oestersaus, sesamolie en het maïszetmeel tot een saus.",
+      "Roerbak het dun gesneden rundvlees in een wok bruin. Haal het uit de wok.",
+      "Roerbak in dezelfde wok de broccoliroosjes met de knoflook en gember.",
+      "Doe het vlees terug in de wok en giet de saus erover.",
+      "Roer tot alles bedekt en goed warm is.",
+      "Serveer op gekookte witte rijst."
+    ]
+  },
+  "9": {
+    "name": "Salade caprese",
+    "ingredients": [
+      "Tomaten, in plakjes",
+      "Verse mozzarella, in plakjes",
+      "Verse basilicumblaadjes",
+      "Balsamicostroop",
+      "Extra vierge olijfolie",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Leg plakjes tomaat en verse mozzarella om en om op een serveerschaal.",
+      "Leg verse basilicumblaadjes tussen de plakjes.",
+      "Besprenkel met balsamicostroop en extra vierge olijfolie.",
+      "Breng op smaak met zout en peper.",
+      "Serveer meteen als frisse salade."
+    ]
+  },
+  "10": {
+    "name": "Pasta scampi met garnalen",
+    "ingredients": [
+      "Linguine",
+      "Garnalen, gepeld en ontdarmd",
+      "Knoflook, fijngehakt",
+      "Witte wijn",
+      "Citroensap",
+      "Chilivlokken",
+      "Verse peterselie, gehakt",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Kook de linguine volgens de aanwijzingen op de verpakking.",
+      "Bak de fijngehakte knoflook in een koekenpan in olijfolie tot het geurt.",
+      "Voeg de garnalen toe en bak tot ze roze en ondoorzichtig zijn.",
+      "Giet de witte wijn en het citroensap erbij. Laat sudderen tot de saus iets dikker wordt.",
+      "Breng op smaak met chilivlokken, zout en peper.",
+      "Schep de gekookte linguine door de garnalensaus.",
+      "Garneer met verse gehakte peterselie voor het serveren."
+    ]
+  },
+  "11": {
+    "name": "Kip biryani",
+    "ingredients": [
+      "Basmatirijst",
+      "Kip, in stukken",
+      "Uien, in dunne ringen",
+      "Tomaten, gehakt",
+      "Yoghurt",
+      "Gemberknoflookpasta",
+      "Biryanimasala",
+      "Groene pepers, in plakjes",
+      "Verse korianderblaadjes",
+      "Muntblaadjes",
+      "Ghee",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Marineer de kip met de yoghurt, gemberknoflookpasta, biryanimasala en het zout.",
+      "Bak de uienringen in een pan goudbruin. Houd de helft apart voor later.",
+      "Leg in de pan lagen van de gemarineerde kip, de gehakte tomaten, de helft van de gebakken uien en de rijst.",
+      "Verdeel de ghee, de groene pepers, de verse korianderblaadjes, de muntblaadjes en de rest van de gebakken uien erover.",
+      "Dek af en laat op laag vuur garen tot de rijst helemaal gaar is en heerlijk ruikt.",
+      "Serveer warm, gegarneerd met extra koriander en muntblaadjes."
+    ]
+  },
+  "12": {
+    "name": "Kip karahi",
+    "ingredients": [
+      "Kip, in stukken",
+      "Tomaten, gehakt",
+      "Groene pepers, in plakjes",
+      "Gember, in reepjes",
+      "Knoflook, fijngehakt",
+      "Korianderpoeder",
+      "Komijnpoeder",
+      "Rode chilipoeder",
+      "Garam masala",
+      "Bakolie",
+      "Verse korianderblaadjes",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Verhit de bakolie in een wok (karahi) en bak de fijngehakte knoflook goudbruin.",
+      "Voeg de stukken kip toe en bak ze rondom bruin.",
+      "Voeg de gehakte tomaten, groene pepers, gember en specerijen toe. Bak tot de tomaten zacht zijn.",
+      "Dek af en laat sudderen tot de kip mals is en de olie zich van de masala scheidt.",
+      "Garneer met verse korianderblaadjes en serveer warm met naan of rijst."
+    ]
+  },
+  "13": {
+    "name": "Aloo keema",
+    "ingredients": [
+      "Rundergehakt",
+      "Aardappelen, geschild en in blokjes",
+      "Uien, fijngesneden",
+      "Tomaten, gehakt",
+      "Gemberknoflookpasta",
+      "Komijnpoeder",
+      "Korianderpoeder",
+      "Kurkumapoeder",
+      "Rode chilipoeder",
+      "Bakolie",
+      "Verse korianderblaadjes",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Verhit de bakolie in een pan en bak de gesneden uien goudbruin.",
+      "Voeg de gemberknoflookpasta toe en bak tot het geurt.",
+      "Voeg het rundergehakt toe en bak tot het bruin is. Giet zo nodig overtollig vet af.",
+      "Voeg de aardappelblokjes, gehakte tomaten en specerijen toe. Meng goed.",
+      "Dek af en laat sudderen tot de aardappelen gaar zijn en de masala goed gegaard is.",
+      "Garneer met verse korianderblaadjes en serveer warm met naan of rijst."
+    ]
+  },
+  "14": {
+    "name": "Chapli kebabs",
+    "ingredients": [
+      "Rundergehakt",
+      "Uien, fijngesneden",
+      "Tomaten, fijngesneden",
+      "Groene pepers, gehakt",
+      "Korianderblaadjes, gehakt",
+      "Granaatappelpitjes",
+      "Gemberknoflookpasta",
+      "Komijnpoeder",
+      "Korianderpoeder",
+      "Rode chilipoeder",
+      "Ei",
+      "Bakolie",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Meng in een grote kom het rundergehakt, de uien, tomaten, groene pepers, korianderblaadjes en granaatappelpitjes.",
+      "Voeg de gemberknoflookpasta, het komijnpoeder, korianderpoeder, rode chilipoeder en het zout toe. Meng goed.",
+      "Voeg een ei toe om het mengsel te binden en vorm er ronde, platte kebabs van.",
+      "Verhit de bakolie in een pan en bak de kebabs aan beide kanten bruin.",
+      "Serveer warm met naan of muntchutney."
+    ]
+  },
+  "15": {
+    "name": "Saag (spinazie) met makki di roti",
+    "ingredients": [
+      "Mosterdblad, gewassen en gehakt",
+      "Spinazie, gewassen en gehakt",
+      "Maïsmeel (makki ka atta)",
+      "Uien, fijngesneden",
+      "Groene pepers, gehakt",
+      "Gember, geraspt",
+      "Ghee",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Kook het mosterdblad en de spinazie zacht. Giet af en pureer tot een grove pasta.",
+      "Bak de gesneden uien, groene pepers en geraspte gember in een pan in ghee goudbruin.",
+      "Voeg de bladgroentepasta toe en bak tot het indikt.",
+      "Kneed ondertussen het maïsmeel met water tot een deeg. Rol het uit tot roti's (platbroden).",
+      "Bak de roti's op een bakplaat goudbruin.",
+      "Serveer de warme saag met makki di roti en een klontje ghee."
+    ]
+  },
+  "16": {
+    "name": "Japanse ramensoep",
+    "ingredients": [
+      "Ramennoedels",
+      "Kippenbouillon",
+      "Sojasaus",
+      "Mirin",
+      "Sesamolie",
+      "Shiitakes, in plakjes",
+      "Paksoi, gehakt",
+      "Lente-uien, in ringetjes",
+      "Zachtgekookte eieren",
+      "Plakjes gegrilde kip",
+      "Noorse zeewier (nori)"
+    ],
+    "instructions": [
+      "Kook de ramennoedels volgens de aanwijzingen op de verpakking en zet ze apart.",
+      "Meng in een pan de kippenbouillon, sojasaus, mirin en sesamolie. Breng aan de zachte kook.",
+      "Voeg de shiitakes en de paksoi toe. Kook tot de groenten gaar zijn.",
+      "Verdeel de noedels over de kommen en schep de hete bouillon erover.",
+      "Garneer met lente-ui, zachtgekookte eieren, plakjes gegrilde kip en nori.",
+      "Serveer warm en geniet van deze echte Japanse ramen."
+    ]
+  },
+  "17": {
+    "name": "Marokkaanse tajine met kikkererwten",
+    "ingredients": [
+      "Kikkererwten, gekookt",
+      "Tomaten, gehakt",
+      "Wortelen, in blokjes",
+      "Uien, fijngesneden",
+      "Knoflook, fijngehakt",
+      "Komijn",
+      "Koriander",
+      "Kaneel",
+      "Paprikapoeder",
+      "Groentebouillon",
+      "Olijven",
+      "Verse koriander, gehakt"
+    ],
+    "instructions": [
+      "Bak de gesneden uien en fijngehakte knoflook in een tajine of grote pan zacht.",
+      "Voeg de wortelblokjes, de gehakte tomaten en de gekookte kikkererwten toe.",
+      "Breng op smaak met komijn, koriander, kaneel en paprikapoeder. Roer zodat alles bedekt is.",
+      "Giet de groentebouillon erbij en breng aan de kook. Laat sudderen tot de wortelen gaar zijn.",
+      "Roer de olijven erdoor en garneer met verse koriander voor het serveren.",
+      "Serveer deze smaakvolle Marokkaanse schotel met couscous of knapperig brood."
+    ]
+  },
+  "18": {
+    "name": "Koreaanse bibimbap",
+    "ingredients": [
+      "Gekookte witte rijst",
+      "Rundvlees bulgogi (gemarineerde en gegrilde plakjes rundvlees)",
+      "Wortelen, in reepjes en aangebakken",
+      "Spinazie, geblancheerd en gekruid",
+      "Courgette, in plakjes en gegrild",
+      "Taugé, geblancheerd",
+      "Gebakken ei",
+      "Gochujang (Koreaanse rode pepersaus)",
+      "Sesamolie",
+      "Geroosterde sesamzaadjes"
+    ],
+    "instructions": [
+      "Schep de gekookte witte rijst in een kom.",
+      "Beleg met de bulgogi, de aangebakken wortelen, de gekruide spinazie, de gegrilde courgette en de geblancheerde taugé.",
+      "Leg een gebakken ei bovenop en besprenkel met gochujang en sesamolie.",
+      "Strooi de geroosterde sesamzaadjes erover voor het serveren.",
+      "Meng alles door elkaar voordat je van deze heerlijke Koreaanse bibimbap geniet.",
+      "Pas het gerust aan met extra groenten of eiwit."
+    ]
+  },
+  "19": {
+    "name": "Griekse moussaka",
+    "ingredients": [
+      "Aubergines, in plakjes",
+      "Lams- of rundergehakt",
+      "Uien, fijngesneden",
+      "Knoflook, fijngehakt",
+      "Tomaten, geplet",
+      "Rode wijn",
+      "Kaneel",
+      "Piment",
+      "Nootmuskaat",
+      "Olijfolie",
+      "Melk",
+      "Bloem",
+      "Parmezaanse kaas",
+      "Eidooiers"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 375°F (190°C).",
+      "Bak de aubergineplakjes bruin in olijfolie. Zet ze apart.",
+      "Bak in dezelfde pan de gesneden uien en fijngehakte knoflook zacht.",
+      "Voeg het lams- of rundergehakt toe en bak het bruin. Roer de geplette tomaten, rode wijn en specerijen erdoor.",
+      "Maak in een aparte steelpan een bechamelsaus: smelt boter, klop de bloem erdoor, voeg de melk toe en kook tot de saus dik is.",
+      "Haal van het vuur en roer de Parmezaanse kaas en eidooiers erdoor.",
+      "Leg in een ovenschaal lagen aubergine en het vleesmengsel. Bedek met de bechamelsaus.",
+      "Bak 40-45 minuten, tot de moussaka goudbruin is. Laat afkoelen voor het aansnijden.",
+      "Serveer plakken moussaka warm en geniet van deze Griekse klassieker."
+    ]
+  },
+  "20": {
+    "name": "Boterkip (Murgh Makhani)",
+    "ingredients": [
+      "Kippendijen, zonder bot en vel",
+      "Yoghurt",
+      "Gemberknoflookpasta",
+      "Garam masala",
+      "Kashmiri rode chilipoeder",
+      "Tomatenpuree",
+      "Boter",
+      "Slagroom",
+      "Kasuri methi (gedroogde fenegriekblaadjes)",
+      "Suiker",
+      "Zout naar smaak"
+    ],
+    "instructions": [
+      "Marineer de kippendijen in een mengsel van yoghurt, gemberknoflookpasta, garam masala en Kashmiri rode chilipoeder.",
+      "Smelt de boter in een pan en bak de gemarineerde kip bruin.",
+      "Voeg de tomatenpuree toe en bak tot de olie zich scheidt. Roer de slagroom erdoor.",
+      "Strooi de kasuri methi, de suiker en het zout erover. Laat sudderen tot de kip gaar is.",
+      "Serveer deze romige boterkip op rijst of met naan voor een echte Pakistaanse/Indiase ervaring."
+    ]
+  },
+  "21": {
+    "name": "Thaise groene curry",
+    "ingredients": [
+      "Kippendijen, zonder bot en vel",
+      "Groene currypasta",
+      "Kokosmelk",
+      "Vissaus",
+      "Suiker",
+      "Aubergine, in plakjes",
+      "Paprika, in reepjes",
+      "Basilicumblaadjes",
+      "Jasmijnrijst om bij te serveren"
+    ],
+    "instructions": [
+      "Laat de groene currypasta in een pan in de kokosmelk sudderen.",
+      "Voeg de kip, vissaus en suiker toe. Kook tot de kip gaar is.",
+      "Roer de plakjes aubergine en paprika erdoor. Laat sudderen tot de groenten gaar zijn.",
+      "Garneer met verse basilicumblaadjes.",
+      "Serveer warm op jasmijnrijst en geniet van deze Thaise klassieker."
+    ]
+  },
+  "22": {
+    "name": "Mango lassi",
+    "ingredients": [
+      "Rijpe mango, geschild en in blokjes",
+      "Yoghurt",
+      "Melk",
+      "Honing",
+      "Kardemompoeder",
+      "Ijsblokjes"
+    ],
+    "instructions": [
+      "Meng de mango, yoghurt, melk, honing en het kardemompoeder in een blender.",
+      "Mix tot een gladde, romige massa.",
+      "Voeg de ijsblokjes toe en mix opnieuw tot de lassi koud is.",
+      "Schenk in glazen en garneer met een snuifje kardemom.",
+      "Geniet van deze verfrissende mango lassi."
+    ]
+  },
+  "23": {
+    "name": "Italiaanse tiramisu",
+    "ingredients": [
+      "Espresso, gezet en afgekoeld",
+      "Lange vingers",
+      "Mascarpone",
+      "Slagroom",
+      "Suiker",
+      "Cacaopoeder"
+    ],
+    "instructions": [
+      "Klop de slagroom in een kom stijf.",
+      "Meng in een andere kom de mascarpone en de suiker glad.",
+      "Spatel de geklopte slagroom voorzichtig door het mascarponemengsel.",
+      "Doop de lange vingers in de espresso en leg ze in lagen in een schaal.",
+      "Verdeel een laag van het mascarponemengsel over de koekjes.",
+      "Herhaal de lagen en eindig met een laagje cacaopoeder.",
+      "Laat een paar uur afkoelen in de koelkast voor het serveren.",
+      "Verwen jezelf met deze klassieke Italiaanse tiramisu."
+    ]
+  },
+  "24": {
+    "name": "Turkse kebabs",
+    "ingredients": [
+      "Lams- of rundergehakt",
+      "Uien, geraspt",
+      "Knoflook, fijngehakt",
+      "Peterselie, fijngehakt",
+      "Komijn",
+      "Koriander",
+      "Chilivlokken",
+      "Zout en peper naar smaak",
+      "Platbrood om bij te serveren",
+      "Tahinisaus"
+    ],
+    "instructions": [
+      "Meng in een kom het gehakt, de geraspte uien, de knoflook, de peterselie en de specerijen.",
+      "Vorm het mengsel tot kebabs en grill ze gaar.",
+      "Serveer de kebabs op platbrood met een scheutje tahinisaus.",
+      "Geniet van deze smaakvolle Turkse kebabs met je favoriete bijgerechten."
+    ]
+  },
+  "25": {
+    "name": "Smoothie met blauwe bessen en banaan",
+    "ingredients": [
+      "Blauwe bessen, vers of diepvries",
+      "Banaan, geschild en in plakjes",
+      "Griekse yoghurt",
+      "Amandelmelk",
+      "Honing",
+      "Chiazaad (optioneel)"
+    ],
+    "instructions": [
+      "Meng de blauwe bessen, banaan, Griekse yoghurt, amandelmelk en honing in een blender.",
+      "Mix tot een gladde, romige massa.",
+      "Voeg het chiazaad toe voor extra voedingsstoffen en mix kort.",
+      "Schenk in een glas en geniet van deze voedzame smoothie met blauwe bessen en banaan."
+    ]
+  },
+  "26": {
+    "name": "Mexicaanse straatmaïs (elote)",
+    "ingredients": [
+      "Maiskolven",
+      "Mayonaise",
+      "Cotijakaas, verkruimeld",
+      "Chilipoeder",
+      "Partjes limoen"
+    ],
+    "instructions": [
+      "Grill of rooster de maiskolven tot de korrels aangebrand zijn.",
+      "Bestrijk elke kolf met mayonaise en strooi er verkruimelde cotijakaas en chilipoeder over.",
+      "Serveer met partjes limoen om erover uit te knijpen.",
+      "Geniet van deze heerlijke en smaakvolle Mexicaanse straatmaïs."
+    ]
+  },
+  "27": {
+    "name": "Russische borsjt",
+    "ingredients": [
+      "Rode bieten, geschild en geraspt",
+      "Kool, in reepjes",
+      "Aardappelen, in blokjes",
+      "Uien, fijngesneden",
+      "Wortelen, geraspt",
+      "Tomatenpuree",
+      "Runder- of groentebouillon",
+      "Knoflook, fijngehakt",
+      "Laurierblaadjes",
+      "Zure room om bij te serveren"
+    ],
+    "instructions": [
+      "Bak de gesneden uien en knoflook in een pan zacht.",
+      "Voeg de geraspte bieten, kool, aardappelblokjes, geraspte wortelen en tomatenpuree toe.",
+      "Giet de bouillon erbij en voeg de laurierblaadjes toe. Laat sudderen tot de groenten gaar zijn.",
+      "Serveer warm met een lepel zure room erop.",
+      "Geniet van de stevige en troostrijke smaken van de Russische borsjt."
+    ]
+  },
+  "28": {
+    "name": "Zuid-Indiase masala dosa",
+    "ingredients": [
+      "Dosabeslag (gefermenteerd beslag van rijst en urad dal)",
+      "Aardappelen, gekookt en gestampt",
+      "Uien, fijngesneden",
+      "Mosterdzaad",
+      "Komijnzaad",
+      "Kerrieblaadjes",
+      "Kurkumapoeder",
+      "Groene pepers, gehakt",
+      "Ghee",
+      "Kokoschutney om bij te serveren"
+    ],
+    "instructions": [
+      "Verhit de ghee in een pan en voeg het mosterdzaad, komijnzaad en de kerrieblaadjes toe.",
+      "Voeg de gesneden uien, groene pepers en het kurkumapoeder toe. Bak tot de uien goudbruin zijn.",
+      "Meng de gekookte en gestampte aardappelen erdoor. Bak tot alles goed gemengd en gekruid is.",
+      "Verdeel het dosabeslag op een hete bakplaat tot dunne pannenkoeken.",
+      "Leg een lepel van het aardappelmengsel in het midden, vouw dicht en serveer warm.",
+      "Combineer met kokoschutney voor een heerlijke Zuid-Indiase maaltijd."
+    ]
+  },
+  "29": {
+    "name": "Libanese falafelwrap",
+    "ingredients": [
+      "Falafelballetjes",
+      "Volkoren of gewone wraps",
+      "Tomaten, in blokjes",
+      "Komkommers, in plakjes",
+      "Rode uien, in dunne ringen",
+      "Sla, in reepjes",
+      "Tahinisaus",
+      "Verse peterselie, gehakt"
+    ],
+    "instructions": [
+      "Warm de falafelballetjes op volgens de aanwijzingen op de verpakking.",
+      "Leg een flinke portie falafel in het midden van elke wrap.",
+      "Beleg met de tomaten, komkommer, rode ui, sla en verse peterselie.",
+      "Besprenkel met tahinisaus en rol de wrap strak op.",
+      "Geniet van deze Libanese falafelwrap vol verse en smaakvolle ingrediënten."
+    ]
+  },
+  "30": {
+    "name": "Braziliaanse caipirinha",
+    "ingredients": [
+      "Cachaça (Braziliaanse sterke drank van suikerriet)",
+      "Limoen, in partjes",
+      "Kristalsuiker",
+      "Ijsblokjes"
+    ],
+    "instructions": [
+      "Stamp de limoenpartjes met de kristalsuiker in een glas, zodat het sap vrijkomt.",
+      "Vul het glas met ijsblokjes.",
+      "Giet de cachaça over het ijs en roer goed.",
+      "Neem een slokje en geniet van de frisse smaak van de Braziliaanse caipirinha.",
+      "Pas de suiker en de limoen aan naar je eigen smaak."
+    ]
+  },
+  "31": {
+    "name": "Spaanse patatas bravas",
+    "ingredients": [
+      "Aardappelen, in blokjes",
+      "Olijfolie",
+      "Knoflook, fijngehakt",
+      "Gerookt paprikapoeder",
+      "Tomatensaus",
+      "Mayonaise",
+      "Pittige saus",
+      "Verse peterselie, gehakt"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 425°F (220°C).",
+      "Meng de aardappelblokjes met de olijfolie, de knoflook en het gerookte paprikapoeder. Rooster ze krokant.",
+      "Verwarm in een kleine steelpan de tomatensaus, mayonaise en pittige saus. Roer tot het warm is.",
+      "Schenk de saus over de geroosterde aardappelen en garneer met verse peterselie.",
+      "Serveer deze smaakvolle Spaanse patatas bravas als heerlijk voorgerecht."
+    ]
+  },
+  "32": {
+    "name": "Verse Vietnamese loempia's",
+    "ingredients": [
+      "Rijstpapier",
+      "Garnalen, gekookt en in plakjes",
+      "Rijstvermicelli, gekookt",
+      "Slablaadjes",
+      "Wortelen, in reepjes",
+      "Komkommer, in reepjes",
+      "Verse muntblaadjes",
+      "Pindasaus om in te dopen"
+    ],
+    "instructions": [
+      "Doop het rijstpapier in warm water om het zacht te maken.",
+      "Leg een vel op een vlakke ondergrond en vul het met garnalen, rijstvermicelli, sla, wortelen, komkommer en muntblaadjes.",
+      "Vouw de zijkanten van het vel om en rol het strak op.",
+      "Serveer deze verse Vietnamese loempia's met pindasaus.",
+      "Geniet van deze lichte en frisse rolletjes als heerlijk voorgerecht of tussendoortje."
+    ]
+  },
+  "33": {
+    "name": "Mediterrane quinoasalade",
+    "ingredients": [
+      "Quinoa, gekookt",
+      "Cherrytomaatjes, gehalveerd",
+      "Komkommer, in blokjes",
+      "Kalamata-olijven, in plakjes",
+      "Rode ui, fijngesneden",
+      "Fetakaas, verkruimeld",
+      "Verse peterselie, gehakt",
+      "Citroendressing"
+    ],
+    "instructions": [
+      "Meng in een grote kom de gekookte quinoa, cherrytomaatjes, komkommer, olijven, rode ui, fetakaas en peterselie.",
+      "Besprenkel met de citroendressing en schep alles om.",
+      "Laat afkoelen voor het serveren. Deze Mediterrane quinoasalade is perfect als frisse bijgerecht."
+    ]
+  },
+  "34": {
+    "name": "Japans matcha-theeijs",
+    "ingredients": [
+      "Slagroom",
+      "Volle melk",
+      "Kristalsuiker",
+      "Matcha groene theepoeder",
+      "Eidooiers"
+    ],
+    "instructions": [
+      "Verwarm de slagroom, volle melk en kristalsuiker in een steelpan tot het gaat stomen.",
+      "Klop het matchapoeder erdoor tot het helemaal opgelost is.",
+      "Klop de eidooiers in een aparte kom. Giet het hete melkmengsel langzaam bij de dooiers terwijl je blijft kloppen.",
+      "Doe het mengsel terug in de steelpan en verwarm tot het dikker wordt. Laat het niet koken.",
+      "Zeef het mengsel en laat het afkoelen. Draai het in een ijsmachine volgens de aanwijzingen van de fabrikant.",
+      "Laat opstijven in de vriezer. Geniet van de romigheid van dit Japanse matcha-theeijs."
+    ]
+  },
+  "35": {
+    "name": "Braziliaanse chocolade-brigadeiros",
+    "ingredients": [
+      "Gezoete gecondenseerde melk",
+      "Cacaopoeder",
+      "Ongezouten boter",
+      "Chocoladehagelslag"
+    ],
+    "instructions": [
+      "Meng de gecondenseerde melk, het cacaopoeder en de ongezouten boter in een steelpan.",
+      "Kook op middelhoog vuur en blijf roeren, tot het mengsel dikker wordt en loslaat van de pan.",
+      "Laat het mengsel afkoelen. Vet je handen in met boter en rol er kleine bolletjes van.",
+      "Rol de brigadeiros door de chocoladehagelslag.",
+      "Deze Braziliaanse chocolade-brigadeiros zijn een heerlijk zoet hapje."
+    ]
+  },
+  "36": {
+    "name": "Mexicaanse kip-enchiladas",
+    "ingredients": [
+      "Kipfilets, gekookt en uit elkaar getrokken",
+      "Maistortilla's",
+      "Enchiladasaus",
+      "Zwarte bonen, afgespoeld en uitgelekt",
+      "Maiskorrels",
+      "Geraspte Mexicaanse kaasmix",
+      "Verse koriander, gehakt",
+      "Zure room om bij te serveren"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 375°F (190°C).",
+      "Meng in een kom de getrokken kip met de zwarte bonen, mais en gehakte koriander.",
+      "Vul elke maistortilla met het kipmengsel en rol hem strak op.",
+      "Leg de opgerolde enchiladas in een ovenschaal, bedek ze met enchiladasaus en strooi er geraspte kaas over.",
+      "Bak tot de kaas gesmolten is en bubbelt.",
+      "Serveer warm met een lepel zure room. Geniet van deze heerlijke Mexicaanse kip-enchiladas."
+    ]
+  },
+  "37": {
+    "name": "Thaise kokoscurry met garnalen",
+    "ingredients": [
+      "Garnalen, gepeld en ontdarmd",
+      "Kokosmelk",
+      "Rode currypasta",
+      "Vissaus",
+      "Suiker",
+      "Paprika, in reepjes",
+      "Courgette, in plakjes",
+      "Verse basilicumblaadjes",
+      "Jasmijnrijst om bij te serveren"
+    ],
+    "instructions": [
+      "Laat de kokosmelk in een pan sudderen met de rode currypasta, vissaus en suiker.",
+      "Voeg de paprika en courgette toe. Kook tot de groenten gaar zijn.",
+      "Voeg de garnalen toe en kook tot ze roze en ondoorzichtig worden.",
+      "Roer de verse basilicumblaadjes erdoor.",
+      "Serveer deze Thaise kokoscurry met garnalen op jasmijnrijst voor een smaakvolle maaltijd."
+    ]
+  },
+  "38": {
+    "name": "Griekse spanakopita",
+    "ingredients": [
+      "Filodeeg",
+      "Spinazie, gehakt en gekookt",
+      "Fetakaas, verkruimeld",
+      "Uien, fijngesneden",
+      "Eieren",
+      "Olijfolie",
+      "Dille, gehakt",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op 375°F (190°C).",
+      "Meng in een kom de gekookte gehakte spinazie met de verkruimelde feta, de gesneden uien, de losgeklopte eieren, olijfolie, dille, zout en peper.",
+      "Leg vellen filodeeg in lagen in een ovenschaal en bestrijk elke laag met olijfolie.",
+      "Verdeel het spinazie-fetamengsel over de lagen filodeeg.",
+      "Leg er meer lagen filodeeg bovenop en bestrijk elke laag met olijfolie.",
+      "Bak tot de spanakopita goudbruin is. Snijd in stukken en serveer deze heerlijke Griekse spanakopita."
+    ]
+  },
+  "39": {
+    "name": "Marokkaanse couscoussalade",
+    "ingredients": [
+      "Couscous, gekookt",
+      "Kikkererwten, gekookt",
+      "Cherrytomaatjes, gehalveerd",
+      "Komkommer, in blokjes",
+      "Rode ui, fijngesneden",
+      "Verse muntblaadjes, gehakt",
+      "Fetakaas, verkruimeld",
+      "Citroendressing"
+    ],
+    "instructions": [
+      "Meng in een grote kom de gekookte couscous, kikkererwten, cherrytomaatjes, komkommer, rode ui, muntblaadjes en verkruimelde feta.",
+      "Besprenkel met de citroendressing en schep alles om.",
+      "Laat afkoelen voor het serveren. Deze Marokkaanse couscoussalade is een frisse bijgerecht."
+    ]
+  },
+  "40": {
+    "name": "Klassieke mojito",
+    "ingredients": [
+      "Verse muntblaadjes",
+      "Limoen, in partjes",
+      "Kristalsuiker",
+      "Witte rum",
+      "Spuitwater",
+      "Ijsblokjes"
+    ],
+    "instructions": [
+      "Stamp de verse muntblaadjes met de kristalsuiker en de limoenpartjes in een glas, zodat de smaken vrijkomen.",
+      "Voeg de witte rum toe en roer goed.",
+      "Vul het glas met ijsblokjes en vul aan met spuitwater.",
+      "Roer voorzichtig en garneer met een takje munt.",
+      "Neem een slokje en geniet van de klassieke, frisse smaak van een mojito."
+    ]
+  },
+  "41": {
+    "name": "Caprese-bruschetta",
+    "ingredients": [
+      "Stokbrood, in plakjes",
+      "Tomaten, in blokjes",
+      "Verse mozzarella, in plakjes",
+      "Verse basilicumblaadjes",
+      "Balsamicostroop",
+      "Olijfolie",
+      "Knoflook, fijngehakt",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Zet de grill van de oven aan.",
+      "Leg de plakjes stokbrood op een bakplaat en rooster ze onder de grill goudbruin.",
+      "Meng in een kom de tomaten, de plakjes verse mozzarella, de knoflook en de gehakte verse basilicum.",
+      "Besprenkel met olijfolie en balsamicostroop en breng op smaak met zout en peper.",
+      "Schep het tomaat-mozzarellamengsel op de geroosterde plakjes stokbrood.",
+      "Serveer deze heerlijke caprese-bruschetta's als snel en lekker voorgerecht."
+    ]
+  },
+  "42": {
+    "name": "Teriyaki-kip roerbak",
+    "ingredients": [
+      "Kipfilet, in dunne plakjes",
+      "Broccoliroosjes",
+      "Paprika, in reepjes",
+      "Wortelen, in reepjes",
+      "Sojasaus",
+      "Teriyakisaus",
+      "Sesamolie",
+      "Knoflook, fijngehakt",
+      "Gember, geraspt",
+      "Gekookte rijst om bij te serveren"
+    ],
+    "instructions": [
+      "Verhit de sesamolie in een wok of koekenpan en bak de knoflook en geraspte gember tot het geurt.",
+      "Voeg de dun gesneden kip toe en bak tot ze bruin is.",
+      "Roer de broccoli, paprika en wortelen erdoor. Bak tot de groenten beetgaar zijn.",
+      "Giet de sojasaus en de teriyakisaus over de roerbak. Schep alles om.",
+      "Serveer deze snelle teriyaki-kip roerbak op gekookte rijst voor een heerlijke maaltijd."
+    ]
+  },
+  "43": {
+    "name": "Mango-avocadosalsa",
+    "ingredients": [
+      "Mango, in blokjes",
+      "Avocado, in blokjes",
+      "Rode ui, fijngesneden",
+      "Koriander, gehakt",
+      "Limoensap",
+      "Zout en peper naar smaak",
+      "Tortillachips om bij te serveren"
+    ],
+    "instructions": [
+      "Meng in een kom de mango, avocado, fijngesneden rode ui en gehakte koriander.",
+      "Besprenkel met vers limoensap en breng op smaak met zout en peper. Schep voorzichtig om.",
+      "Serveer deze frisse mango-avocadosalsa met tortillachips als snel en lekker tussendoortje."
+    ]
+  },
+  "44": {
+    "name": "Roerbak met garnalen en asperges",
+    "ingredients": [
+      "Garnalen, gepeld en ontdarmd",
+      "Asperges, schoongemaakt en in stukken",
+      "Sojasaus",
+      "Sesamolie",
+      "Knoflook, fijngehakt",
+      "Gember, geraspt",
+      "Chilivlokken",
+      "Lente-uien, in ringetjes",
+      "Gekookte noedels of rijst om bij te serveren"
+    ],
+    "instructions": [
+      "Verhit de sesamolie in een wok of koekenpan en bak de knoflook, geraspte gember en chilivlokken tot het geurt.",
+      "Voeg de garnalen toe en bak tot ze roze en ondoorzichtig worden.",
+      "Roer de aspergestukken erdoor en bak tot ze beetgaar zijn.",
+      "Giet de sojasaus over de roerbak en schep alles om.",
+      "Serveer deze snelle roerbak met garnalen en asperges op gekookte noedels of rijst."
+    ]
+  },
+  "45": {
+    "name": "Italiaanse pizza margherita",
+    "ingredients": [
+      "Pizzadeeg",
+      "Tomaten, in dunne plakjes",
+      "Verse mozzarella, in plakjes",
+      "Verse basilicumblaadjes",
+      "Olijfolie",
+      "Knoflook, fijngehakt",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Verwarm de oven voor op de hoogste temperatuur die je oven kan halen.",
+      "Rol het pizzadeeg uit op een bebloemd werkblad en leg het op een pizzasteen of bakplaat.",
+      "Bestrijk het deeg met olijfolie en strooi de fijngehakte knoflook erover.",
+      "Leg de dun gesneden tomaten en plakjes verse mozzarella op het deeg.",
+      "Bak tot de korst goudbruin is en de kaas gesmolten is en bubbelt.",
+      "Leg de verse basilicumblaadjes erop en breng op smaak met zout en peper. Snijd in stukken en serveer deze klassieke pizza margherita."
+    ]
+  },
+  "46": {
+    "name": "Pestopasta met cherrytomaatjes",
+    "ingredients": [
+      "Penne",
+      "Basilicumpesto",
+      "Cherrytomaatjes, gehalveerd",
+      "Parmezaanse kaas, geraspt",
+      "Zout en zwarte peper naar smaak"
+    ],
+    "instructions": [
+      "Kook de penne volgens de aanwijzingen op de verpakking. Giet af en zet apart.",
+      "Verwarm de basilicumpesto in een pan. Voeg de gekookte pasta toe en schep om, zodat alles gelijkmatig bedekt is.",
+      "Roer de gehalveerde cherrytomaatjes erdoor en bak tot ze iets zacht worden.",
+      "Breng op smaak met zout en zwarte peper. Garneer met geraspte Parmezaanse kaas.",
+      "Serveer deze snelle en smaakvolle pestopasta met cherrytomaatjes voor een heerlijke maaltijd."
+    ]
+  },
+  "47": {
+    "name": "Hawaiiaanse kipspiesjes",
+    "ingredients": [
+      "Kipfilets, in blokjes",
+      "Ananasstukjes",
+      "Paprika, in reepjes",
+      "Rode ui, in partjes",
+      "Sojasaus",
+      "Ananassap",
+      "Ketchup",
+      "Bruine suiker",
+      "Knoflook, fijngehakt",
+      "Houten spiesjes, geweekt in water"
+    ],
+    "instructions": [
+      "Verwarm de grill of grillpan voor.",
+      "Klop in een kom de sojasaus, het ananassap, de ketchup, de bruine suiker en de knoflook door elkaar tot een marinade.",
+      "Rijg de kipblokjes, ananasstukjes, paprikareepjes en partjes rode ui aan de geweekte houten spiesjes.",
+      "Bestrijk de spiesjes met de marinade en grill ze tot de kip gaar is.",
+      "Serveer deze Hawaiiaanse kipspiesjes met rijst of als lekker voorgerecht."
+    ]
+  },
+  "48": {
+    "name": "Komkommer-avocadorolletjes",
+    "ingredients": [
+      "Sushirijst, gekruid",
+      "Nori-vellen",
+      "Komkommer, in reepjes",
+      "Avocado, in plakjes",
+      "Sojasaus om in te dopen",
+      "Gemarineerde gember en wasabi om bij te serveren"
+    ],
+    "instructions": [
+      "Leg een vel nori op een bamboe sushimatje.",
+      "Verdeel de gekruide sushirijst gelijkmatig over de nori en laat bovenaan een smalle rand vrij.",
+      "Leg de komkommerreepjes en avocadoplakjes langs de onderkant van de rijst.",
+      "Rol de nori strak op vanaf de onderkant en gebruik het bamboematje om de rol te vormen.",
+      "Snijd de rol in hapklare stukjes. Serveer deze frisse komkommer-avocadorolletjes met sojasaus, gemarineerde gember en wasabi."
+    ]
+  },
+  "49": {
+    "name": "Mediterrane kikkererwtensalade",
+    "ingredients": [
+      "Kikkererwten uit blik, uitgelekt en afgespoeld",
+      "Cherrytomaatjes, gehalveerd",
+      "Komkommer, in blokjes",
+      "Rode ui, fijngesneden",
+      "Kalamata-olijven, in plakjes",
+      "Fetakaas, verkruimeld",
+      "Olijfolie",
+      "Citroensap",
+      "Gedroogde oregano",
+      "Zout en peper naar smaak"
+    ],
+    "instructions": [
+      "Meng in een grote kom de kikkererwten, cherrytomaatjes, komkommer, rode ui, olijven en fetakaas.",
+      "Klop in een kleine kom de olijfolie, het citroensap, de gedroogde oregano, zout en peper tot een dressing.",
+      "Giet de dressing over de salade en schep voorzichtig om.",
+      "Laat afkoelen voor het serveren. Geniet van deze snelle en frisse Mediterrane kikkererwtensalade."
+    ]
+  },
+  "50": {
+    "name": "Ananas-kokossmoothie",
+    "ingredients": [
+      "Ananasstukjes, vers of diepvries",
+      "Kokosmelk",
+      "Griekse yoghurt",
+      "Banaan, geschild en in plakjes",
+      "Honing",
+      "Ijsblokjes"
+    ],
+    "instructions": [
+      "Meng de ananasstukjes, kokosmelk, Griekse yoghurt, banaan en honing in een blender.",
+      "Mix tot een gladde, romige massa.",
+      "Voeg de ijsblokjes toe en mix opnieuw tot de smoothie koud is.",
+      "Schenk in een glas en geniet van de tropische smaak van deze ananas-kokossmoothie."
+    ]
+  }
+}

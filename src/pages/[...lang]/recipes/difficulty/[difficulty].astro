@@ -1,0 +1,34 @@
+---
+import ListingPage from "@/components/ListingPage.astro"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { getCatalog } from "@/lib/catalog"
+import { getDifficultyDescription } from "@/lib/config/listingCopy"
+import { listingPaths, type ListingProps } from "@/lib/listing"
+import { localePaths } from "@/lib/localePaths"
+
+export const getStaticPaths = () =>
+  localePaths(async (locale) => {
+    const { difficulties: groups } = await getCatalog(locale)
+    return listingPaths(groups, "difficulty", "/recipes/difficulty/", locale)
+  })
+
+export type Props = ListingProps
+
+const { group, siblings } = Astro.props
+const { locale, t } = useTranslations(Astro)
+---
+
+<ListingPage
+  heading={t("listing.difficulty.heading", {
+    difficulty: group.name,
+    difficultyLower: group.name.toLocaleLowerCase(locale),
+  })}
+  description={getDifficultyDescription(group.key, locale)}
+  path={localizePath(`/recipes/difficulty/${group.slug}/`, locale)}
+  recipes={group.recipes}
+  parentLabel={t("listing.difficulty.parent")}
+  parentHref={localizePath("/recipes/difficulties/", locale)}
+  siblings={siblings}
+  siblingsLabel={t("listing.difficulty.siblings")}
+/>

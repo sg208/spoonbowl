@@ -1,10 +1,12 @@
 ---
 // Combobox behaviour lives in src/scripts/search.ts; markup is the no-JS-safe shell.
+import { useTranslations } from "@/i18n/astro"
+const { t } = useTranslations(Astro)
 ---
 
-<form class="search" role="search" data-search aria-label="Recipes">
+<form class="search" role="search" data-search aria-label={t("search.form")}>
   <label class="search__label" for="search-input">
-    Search recipes
+    {t("search.label")}
   </label>
   <div class="search__field">
     <input
@@ -14,7 +16,7 @@
       name="q"
       autocomplete="off"
       spellcheck="false"
-      placeholder="Search recipes"
+      placeholder={t("search.placeholder")}
       role="combobox"
       aria-expanded="false"
       aria-controls="search-listbox"
@@ -24,7 +26,7 @@
     <button
       type="button"
       class="search__clear"
-      aria-label="Clear search"
+      aria-label={t("search.clear")}
       aria-controls="search-input"
       hidden
       data-search-clear
@@ -36,12 +38,12 @@
     id="search-listbox"
     class="search__list"
     role="listbox"
-    aria-label="Recipe suggestions"
+    aria-label={t("search.suggestions")}
     hidden
     data-search-list
   ></div>
   <p class="search__empty" hidden data-search-empty>
-    No recipes match
+    {t("search.noMatch")}
   </p>
   <p class="search__status" role="status" aria-live="polite" data-search-status></p>
 </form>

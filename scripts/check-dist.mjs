@@ -1,5 +1,13 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
+import {
+  DEFAULT_LOCALE,
+  FOOTER_AI_NOTES,
+  LOCALES,
+  prefixFor,
+  RECIPE_AI_NOTES,
+  REPO_LABELS,
+} from "./dist-locales.mjs"
 
 const distArgIndex = process.argv.indexOf("--dist")
 const dist = distArgIndex > -1 ? process.argv[distArgIndex + 1] : "dist"
@@ -27,21 +35,30 @@ const readJson = (path) => {
   }
 }
 
+const readJsonQuiet = (path) => {
+  try {
+    return JSON.parse(read(path))
+  } catch {
+    return null
+  }
+}
+
 const recipePath = (entry) => {
   const raw = entry.path ?? entry.url ?? `/recipe/${entry.id}/${entry.slug}/`
   return String(raw).replace(/^https?:\/\/[^/]+/, "")
 }
 
-const checkRecipes = (index) => {
+const checkRecipes = (locale, index) => {
+  const prefix = prefixFor(locale)
   index.forEach((entry) => {
     const path = recipePath(entry).replace(/^\/|\/$/g, "")
     if (!has(`${path}/index.html`)) fail(`missing recipe page ${path}/`)
   })
-  const built = has("recipe")
-    ? walk(join(dist, "recipe")).filter((file) => file.endsWith("index.html")).length
+  const built = has(`${prefix}recipe`)
+    ? walk(join(dist, `${prefix}recipe`)).filter((file) => file.endsWith("index.html")).length
     : 0
   if (built !== index.length) {
-    fail(`recipe pages ${built} != search-index entries ${index.length}`)
+    fail(`${locale}: recipe pages ${built} != search-index entries ${index.length}`)
   }
 }
 
@@ -50,19 +67,25 @@ const listFromIndex = (index, field) => {
   return [...new Set(values.map(slugify))]
 }
 
+const LISTING_GROUPS = [
+  ["cuisine", "cuisine"],
+  ["meal-type", "mealType"],
+  ["tag", "tags"],
+  ["difficulty", "difficulty"],
+]
+
+const listingDirs = (prefix, dir) => {
+  const dirPath = join(dist, prefix, "recipes", dir)
+  return existsSync(dirPath) ? readdirSync(dirPath) : []
+}
+
+// English slugs come from the index; Spanish and Dutch share them (names change, URLs do not).
 const checkListings = (index) => {
-  const groups = [
-    ["cuisine", "cuisine"],
-    ["meal-type", "mealType"],
-    ["tag", "tags"],
-    ["difficulty", "difficulty"],
-  ]
-  groups.forEach(([dir, field]) => {
+  LISTING_GROUPS.forEach(([dir, field]) => {
     const fromIndex = listFromIndex(index, field)
-    const dirPath = join(dist, "recipes", dir)
     if (fromIndex.length === 0) {
       notes.push(`index has no "${field}" field; checked recipes/${dir}/* dirs are non-empty only`)
-      const dirs = existsSync(dirPath) ? readdirSync(dirPath) : []
+      const dirs = listingDirs("", dir)
       if (dirs.length === 0) fail(`no listing pages under recipes/${dir}/`)
       dirs.forEach((name) => {
         if (!has(`recipes/${dir}/${name}/index.html`))
@@ -76,14 +99,33 @@ const checkListings = (index) => {
   })
 }
 
+const checkTranslatedListings = (locale) => {
+  const prefix = prefixFor(locale)
+  LISTING_GROUPS.forEach(([dir]) => {
+    const english = listingDirs("", dir)
+    english.forEach((name) => {
+      if (!has(`${prefix}recipes/${dir}/${name}/index.html`)) {
+        fail(`${locale}: missing ${prefix}recipes/${dir}/${name}/ that English has`)
+      }
+    })
+    const extra = listingDirs(prefix, dir).filter((name) => !english.includes(name))
+    if (extra.length > 0)
+      fail(`${locale}: ${prefix}recipes/${dir}/ has pages English lacks: ${extra}`)
+  })
+}
+
 const checkStatic = () => {
-  ;["index", "about", "privacy", "terms", "disclaimer", "accessibility"].forEach((name) => {
-    const file = name === "index" ? "index.html" : `${name}/index.html`
-    if (!has(file)) fail(`missing page ${file}`)
+  ;["about", "privacy", "terms", "disclaimer", "accessibility"].forEach((name) => {
+    if (!has(`${name}/index.html`)) fail(`missing page ${name}/index.html`)
   })
   if (!has("404.html") && !has("404/index.html")) fail("missing 404 page")
-  ;["cuisines", "meal-types", "tags", "difficulties"].forEach((name) => {
-    if (!has(`recipes/${name}/index.html`)) fail(`missing recipes/${name}/index.html`)
+  LOCALES.forEach((locale) => {
+    const prefix = prefixFor(locale)
+    if (!has(`${prefix}index.html`)) fail(`missing ${prefix}index.html`)
+    ;["cuisines", "meal-types", "tags", "difficulties"].forEach((name) => {
+      if (!has(`${prefix}recipes/${name}/index.html`))
+        fail(`missing ${prefix}recipes/${name}/index.html`)
+    })
   })
   if (!has("gdpr/index.html")) return fail("missing gdpr/index.html")
   if (!/http-equiv=["']refresh["'][^>]*\/privacy/i.test(read("gdpr/index.html"))) {
@@ -116,8 +158,14 @@ const checkServiceWorker = () => {
   if (!/denylist:/.test(sw) || !/Response\.redirect\(/.test(sw)) {
     fail("sw.js missing the slashless /x → /x/ navigation redirect")
   }
-  const precached = count(sw, /url:\s*["']recipe\//g)
-  if (precached < 50) fail(`sw.js precache has ${precached} recipe/ urls, expected >= 50`)
+  LOCALES.forEach((locale) => {
+    const prefix = prefixFor(locale)
+    const precached = count(sw, new RegExp(`url:\\s*["']${prefix}recipe/`, "g"))
+    if (precached < 50)
+      fail(`sw.js precache has ${precached} ${prefix}recipe/ urls, expected >= 50`)
+    if (!sw.includes(`${prefix}search-index.json`))
+      fail(`sw.js does not precache ${prefix}search-index.json`)
+  })
 }
 
 const checkSitemap = () => {
@@ -158,11 +206,11 @@ const checkTitles = (htmlFiles) => {
 
 const FOOTER_LINKS = ["/accessibility/", "/privacy/", "/terms/", "/disclaimer/"]
 const REPO_URL = "https://github.com/sg208/spoonbowl"
-const REPO_LABEL = "Source code on GitHub (opens in a new tab)"
 const GITHUB_LINK = /<a\s[^>]*href=["']https:\/\/github\.com[^"']*["'][^>]*>/gi
 
 // Site chrome carries exactly one GitHub link: the footer icon to the repo.
-const checkRepoLink = (label, html, footer) => {
+const checkRepoLink = (label, html, footer, locale) => {
+  const repoLabel = REPO_LABELS[locale]
   const chrome = html.replace(/<main[\s>][\s\S]*<\/main>/, "")
   const chromeLinks = chrome.match(GITHUB_LINK) ?? []
   if (chromeLinks.length !== 1)
@@ -172,11 +220,44 @@ const checkRepoLink = (label, html, footer) => {
   const footerLink = footer.match(GITHUB_LINK)?.[0]
   if (!footerLink?.includes(`href="${REPO_URL}"`))
     return fail(`${label}: footer missing link to ${REPO_URL}`)
-  if (!footerLink.includes(`aria-label="${REPO_LABEL}"`))
-    fail(`${label}: footer GitHub link needs aria-label="${REPO_LABEL}"`)
+  if (!footerLink.includes(`aria-label="${repoLabel}"`))
+    fail(`${label}: footer GitHub link needs aria-label="${repoLabel}"`)
 }
 
-const checkLandmarks = (label, path) => {
+const hrefsOf = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1])
+
+// A page in one language must say so (html lang) and point at the same page in the others.
+const checkLanguage = (label, html, locale, { isTranslatable }) => {
+  const lang = html.match(/<html[^>]*\slang="([^"]*)"/)?.[1]
+  if (lang !== locale) fail(`${label}: <html lang> is "${lang}", expected "${locale}"`)
+  const alternates = hrefsOf(html, /<link\s[^>]*rel="alternate"[^>]*hreflang="([^"]*)"/g)
+  if (!isTranslatable) {
+    if (alternates.length > 0) fail(`${label}: English-only page must not declare hreflang`)
+    return
+  }
+  ;[...LOCALES, "x-default"].forEach((code) => {
+    if (!alternates.includes(code)) fail(`${label}: missing hreflang="${code}"`)
+  })
+  hrefsOf(html, /<link\s[^>]*rel="alternate"[^>]*href="([^"]*)"/g).forEach((href) => {
+    const path = href.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "")
+    if (!has(`${path}index.html`)) fail(`${label}: hreflang target ${href} is not in dist`)
+  })
+  const switcher = html.match(/<nav[^>]*class="lang-switch"[\s\S]*?<\/nav>/)?.[0] ?? ""
+  LOCALES.forEach((code) => {
+    if (!new RegExp(`<a\\s[^>]*lang="${code}"[^>]*hreflang="${code}"`).test(switcher))
+      fail(`${label}: language switch missing the ${code} link`)
+  })
+}
+
+const checkAiNotes = (label, footer, main, locale, { isRecipe }) => {
+  if (!footer.includes(FOOTER_AI_NOTES[locale]))
+    fail(`${label}: footer missing the AI translation note "${FOOTER_AI_NOTES[locale]}"`)
+  if (isRecipe && locale !== DEFAULT_LOCALE && !main.includes(RECIPE_AI_NOTES[locale]))
+    fail(`${label}: recipe page missing the AI translation note "${RECIPE_AI_NOTES[locale]}"`)
+}
+
+const checkLandmarks = (label, path, locale = DEFAULT_LOCALE, options = {}) => {
+  const { isTranslatable = true, isRecipe = false } = options
   if (!has(path)) return
   const html = read(path)
   const body = html.slice(Math.max(html.indexOf("<body"), 0))
@@ -199,33 +280,45 @@ const checkLandmarks = (label, path) => {
   FOOTER_LINKS.forEach((href) => {
     if (!footer.includes(`href="${href}"`)) fail(`${label}: footer missing link to ${href}`)
   })
-  checkRepoLink(label, html, footer)
+  checkRepoLink(label, html, footer, locale)
+  checkLanguage(label, html, locale, { isTranslatable })
+  const mainHtml = html.match(/<main[\s>][\s\S]*<\/main>/)?.[0] ?? ""
+  checkAiNotes(label, footer, mainHtml, locale, { isRecipe })
+}
+
+const checkLocale = (locale) => {
+  const prefix = prefixFor(locale)
+  const index = readJson(`${prefix}search-index.json`)
+  if (!Array.isArray(index))
+    return index ? fail(`${prefix}search-index.json is not an array`) : undefined
+  if (locale === DEFAULT_LOCALE) {
+    checkListings(index)
+  } else {
+    checkTranslatedListings(locale)
+  }
+  checkRecipes(locale, index)
+  const first = recipePath(index[0] ?? {}).replace(/^\/|\/$/g, "")
+  checkLandmarks(`${locale} recipe page`, `${first}/index.html`, locale, { isRecipe: true })
+  checkLandmarks(`${locale} home`, `${prefix}index.html`, locale)
+  checkLandmarks(`${locale} listing page`, `${prefix}recipes/cuisines/index.html`, locale)
 }
 
 const run = () => {
   if (!existsSync(dist)) return fail(`dist directory not found: ${dist}`)
   const files = walk(dist)
-  const index = readJson("search-index.json")
-  if (Array.isArray(index)) {
-    checkRecipes(index)
-    checkListings(index)
-    checkLandmarks(
-      "recipe page",
-      recipePath(index[0] ?? {}).replace(/^\/|\/$/g, "") + "/index.html"
-    )
-  } else if (index) {
-    fail("search-index.json is not an array")
-  }
+  LOCALES.forEach(checkLocale)
+  const counts = LOCALES.map(
+    (locale) => readJsonQuiet(`${prefixFor(locale)}search-index.json`)?.length
+  )
+  if (new Set(counts).size > 1) fail(`languages disagree on recipe count: ${counts.join(" / ")}`)
   checkStatic()
   checkManifest()
   checkServiceWorker()
   checkSitemap()
   checkAssets(files)
   checkTitles(files.filter((file) => file.endsWith(".html")))
-  checkLandmarks("home", "index.html")
-  checkLandmarks("listing page", "recipes/cuisines/index.html")
   ;["accessibility", "privacy", "terms", "disclaimer"].forEach((name) =>
-    checkLandmarks(`${name} page`, `${name}/index.html`)
+    checkLandmarks(`${name} page`, `${name}/index.html`, DEFAULT_LOCALE, { isTranslatable: false })
   )
 }
 

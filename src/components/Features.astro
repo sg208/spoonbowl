@@ -1,18 +1,20 @@
 ---
-import type { Recipe } from "@/lib/api"
+import { useTranslations } from "@/i18n/astro"
+import type { LocalizedRecipe } from "@/lib/localize"
 
 export interface Props {
-  recipe: Recipe
+  recipe: LocalizedRecipe
 }
 
 const { recipe } = Astro.props
+const { t } = useTranslations(Astro)
 const points = [
-  { title: "No ads", text: "Just recipes. No life story before the ingredients." },
-  { title: "Whole cookbook offline", text: "Saved on your device after the first visit." },
-  { title: "Cook mode", text: "One step at a time, with big buttons for floury hands." },
-  { title: "Screen stays on", text: "Keep the screen awake while you cook, where supported." },
-  { title: "Servings scaler", text: "Change the servings and the calories follow." },
-  { title: "Search", text: "Find a recipe by name or cuisine, even with no signal." },
+  { title: t("features.noAds.title"), text: t("features.noAds.text") },
+  { title: t("features.offline.title"), text: t("features.offline.text") },
+  { title: t("features.cook.title"), text: t("features.cook.text") },
+  { title: t("features.wake.title"), text: t("features.wake.text") },
+  { title: t("features.scale.title"), text: t("features.scale.text") },
+  { title: t("features.search.title"), text: t("features.search.text") },
 ]
 ---
 
@@ -29,7 +31,7 @@ const points = [
   </div>
   <div class="features__body">
     <h2 id="features-heading" class="section-title" data-reveal>
-      Built for the counter
+      {t("features.heading")}
     </h2>
     <ul class="features__grid">
       {points.map((point, index) => (

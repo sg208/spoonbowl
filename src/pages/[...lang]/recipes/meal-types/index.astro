@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import IndexList from "@/components/IndexList.astro"
+import { localizePath } from "@/i18n/config"
+import { useTranslations } from "@/i18n/astro"
+import { getCatalog } from "@/lib/catalog"
+import { toIndexItems } from "@/lib/listing"
+import { localePaths } from "@/lib/localePaths"
+import { formatPageTitle } from "@/lib/seo"
+
+export const getStaticPaths = () => localePaths(() => [{ params: {} }])
+
+const { locale, t } = useTranslations(Astro)
+const { mealTypes: groups } = await getCatalog(locale)
+const items = toIndexItems(groups, "/recipes/meal-type/", locale)
+---
+
+<BaseLayout
+  title={formatPageTitle(t("index.mealTypes.title"))}
+  description={t("index.mealTypes.description")}
+  path={localizePath("/recipes/meal-types/", locale)}
+>
+  <div class="wrap pb-8">
+    <PageHeader
+      images={items.map((item) => item.image ?? "")}
+      title={t("index.mealTypes.title")}
+      intro={t("index.mealTypes.intro")}
+      count={t("index.mealTypes.count", { count: items.length })}
+    />
+    <h2 class="sr-only">{t("index.mealTypes.all")}</h2>
+    <IndexList items={items} label={t("index.mealTypes.title")} />
+  </div>
+</BaseLayout>

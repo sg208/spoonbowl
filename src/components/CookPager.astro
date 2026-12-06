@@ -1,4 +1,5 @@
 ---
+import { useTranslations } from "@/i18n/astro"
 import "@/styles/cook-step.css"
 
 export interface Props {
@@ -6,6 +7,7 @@ export interface Props {
 }
 
 const { stepCount } = Astro.props
+const { t } = useTranslations(Astro)
 // Position 0 is mise en place, then one segment per step.
 const segments = Array.from({ length: stepCount + 1 }, (_, index) => index)
 ---
@@ -21,7 +23,7 @@ const segments = Array.from({ length: stepCount + 1 }, (_, index) => index)
   <p class="cook__step" data-pager-text></p>
   <div class="cook__nav">
     <button type="button" class="cook__btn" data-pager-prev aria-keyshortcuts="ArrowLeft">
-      Previous
+      {t("cook.prev")}
     </button>
     <button
       type="button"
@@ -29,16 +31,16 @@ const segments = Array.from({ length: stepCount + 1 }, (_, index) => index)
       data-pager-next
       aria-keyshortcuts="ArrowRight"
     >
-      Next
+      {t("cook.next")}
     </button>
   </div>
   <div class="cook__tools">
     <button type="button" class="cook__tool" data-pager-exit aria-keyshortcuts="Escape">
-      Exit cook mode
+      {t("cook.exit")}
     </button>
     <button type="button" class="cook__tool" data-wake-toggle aria-pressed="false" hidden>
-      Keep screen on
+      {t("cook.wake")}
     </button>
-    <p class="cook__keys">Arrow keys step through, Esc exits.</p>
+    <p class="cook__keys">{t("cook.keys")}</p>
   </div>
 </div>
