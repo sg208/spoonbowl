@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-07
+
+### Changed
+
+- **Repo tidy-up**: local tooling notes are no longer tracked in the repo, and `format:check` skips files excluded in `.git/info/exclude`. The site is unchanged.
+
 ## [2.3.0] - 2026-12-07
 
 ### Added
